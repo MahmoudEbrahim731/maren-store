@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Men's Collection — MAREN Apparel</title>
+  <meta name="description" content="Browse men's streetwear, sportswear, casual essentials, and footwear at MAREN.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23ffa600'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var param = params.get('theme');
+      var saved = null;
+      try { saved = window.localStorage.getItem('maren_theme'); } catch (e) {}
+      var theme = (param === 'light' || param === 'dark') ? param : ((saved === 'light' || saved === 'dark') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="inner-header">
+    <div class="inner-header__bar">
+      <a href="index.html" class="brand-logo inner-header__logo" translate="no">MAREN</a>
+      <nav class="inner-header__nav" aria-label="Main Navigation">
+        <a href="index.html" class="inner-nav-link">Home</a>
+        <a href="shop.html" class="inner-nav-link is-active">Shop</a>
+        <a href="about.html" class="inner-nav-link">About</a>
+        <a href="login.html" class="inner-nav-link" data-account-label>Account</a>
+      </nav>
+      <div class="inner-header__actions">
+        <button type="button" class="btn-outline-sm" data-theme-toggle aria-label="Toggle theme">
+          <span data-theme-label>Light</span>
+        </button>
+        <a href="cart.html" class="btn-outline-sm" aria-label="Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-pill-count tabular-nums" data-cart-count>0</span>
+        </a>
+        <button type="button" class="inner-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="inner-mobile-nav" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+    <nav id="inner-mobile-nav" class="inner-mobile-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="inner-nav-link">Home</a>
+      <a href="shop.html" class="inner-nav-link is-active">Shop</a>
+      <a href="about.html" class="inner-nav-link">About</a>
+      <a href="cart.html" class="inner-nav-link">Shopping Bag</a>
+      <a href="login.html" class="inner-nav-link">Account</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="inner-main">
+    <div class="page-intro">
+      <div>
+        <p class="section-eyebrow">Men's Catalog</p>
+        <h1 class="page-intro__title">Streetwear, Sportswear &amp; Casual</h1>
+      </div>
+      <p class="page-intro__sub">Sixty-four engineered men's pieces organized across 8 dedicated sections (Sweatshirts, Jackets, Sneakers, Sportswear, Jeans, Sweatpants, T-Shirts, and Caps)—4 Plain/Solid and 4 Graphic Print in every section.</p>
+    </div>
+
+    <div class="shop-toolbar">
+      <div class="shop-search-wrap">
+        <label for="shop-search" class="sr-only">Search men's apparel</label>
+        <input id="shop-search" type="search" class="form-input" placeholder="Search hoodies, jackets, sneakers, jeans, tees, caps…" autocomplete="off" spellcheck="false">
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <span id="shop-results-count" class="tabular-nums" style="font-size:13px;color:var(--text-muted);" aria-live="polite">64 pieces shown</span>
+        <label for="shop-sort" class="sr-only">Sort products</label>
+        <select id="shop-sort" class="form-select" style="width:auto;min-width:190px;">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="filter-panel" aria-label="Catalog Filters">
+        <div>
+          <h2 class="filter-group__title">COLLECTION LINE</h2>
+          <div class="chip-list">
+            <button type="button" class="filter-chip is-active" data-filter-cat="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-filter-cat="Sweatshirts" aria-pressed="false">Sweatshirts</button>
+            <button type="button" class="filter-chip" data-filter-cat="Jackets" aria-pressed="false">Jackets</button>
+            <button type="button" class="filter-chip" data-filter-cat="Sneakers" aria-pressed="false">Sneakers</button>
+            <button type="button" class="filter-chip" data-filter-cat="Sportswear" aria-pressed="false">Sportswear</button>
+            <button type="button" class="filter-chip" data-filter-cat="Jeans" aria-pressed="false">Jeans</button>
+            <button type="button" class="filter-chip" data-filter-cat="Sweatpants" aria-pressed="false">Sweatpants</button>
+            <button type="button" class="filter-chip" data-filter-cat="T-Shirts" aria-pressed="false">T-Shirts</button>
+            <button type="button" class="filter-chip" data-filter-cat="Caps" aria-pressed="false">Caps</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="filter-group__title">STYLE FINISH</h2>
+          <div class="chip-list">
+            <button type="button" class="filter-chip is-active" data-filter-style="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-filter-style="plain" aria-pressed="false">Plain / Solid</button>
+            <button type="button" class="filter-chip" data-filter-style="printed" aria-pressed="false">Graphic Print</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="filter-group__title">SIZE</h2>
+          <div class="chip-list">
+            <button type="button" class="filter-chip is-active" data-filter-size="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-filter-size="S" aria-pressed="false">S</button>
+            <button type="button" class="filter-chip" data-filter-size="M" aria-pressed="false">M</button>
+            <button type="button" class="filter-chip" data-filter-size="L" aria-pressed="false">L</button>
+            <button type="button" class="filter-chip" data-filter-size="XL" aria-pressed="false">XL</button>
+            <button type="button" class="filter-chip" data-filter-size="XXL" aria-pressed="false">XXL</button>
+            <button type="button" class="filter-chip" data-filter-size="40" aria-pressed="false">40</button>
+            <button type="button" class="filter-chip" data-filter-size="41" aria-pressed="false">41</button>
+            <button type="button" class="filter-chip" data-filter-size="42" aria-pressed="false">42</button>
+            <button type="button" class="filter-chip" data-filter-size="43" aria-pressed="false">43</button>
+            <button type="button" class="filter-chip" data-filter-size="44" aria-pressed="false">44</button>
+            <button type="button" class="filter-chip" data-filter-size="45" aria-pressed="false">45</button>
+            <button type="button" class="filter-chip" data-filter-size="One Size" aria-pressed="false">One Size</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="filter-group__title">COLOR</h2>
+          <div class="chip-list" style="align-items:center;">
+            <button type="button" class="filter-chip is-active" data-filter-color="All" aria-pressed="true">All</button>
+            <button type="button" class="swatch-btn" data-filter-color="Obsidian" style="background:#1c1e22;" aria-label="Filter Obsidian" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Washed Charcoal" style="background:#2e323a;" aria-label="Filter Washed Charcoal" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Bone" style="background:#e4dfd7;" aria-label="Filter Bone" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Forest Olive" style="background:#3d4a3a;" aria-label="Filter Forest Olive" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Sand" style="background:#bfa98e;" aria-label="Filter Sand" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Slate" style="background:#4c5763;" aria-label="Filter Slate" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Espresso" style="background:#4a372b;" aria-label="Filter Espresso" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Stone" style="background:#8e8a81;" aria-label="Filter Stone" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Midnight Navy" style="background:#1d273b;" aria-label="Filter Midnight Navy" aria-pressed="false"></button>
+            <button type="button" class="swatch-btn" data-filter-color="Signal Crimson" style="background:#85262e;" aria-label="Filter Signal Crimson" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <label for="shop-price" class="filter-group__title" style="margin:0;">MAX PRICE</label>
+            <span id="shop-price-out" class="tabular-nums" style="font-size:13px;font-weight:700;">$250</span>
+          </div>
+          <input id="shop-price" type="range" min="45" max="250" step="5" value="250" style="width:100%;accent-color:var(--accent-gold);">
+        </div>
+
+        <label for="shop-wishlist-only" style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;cursor:pointer;">
+          <input id="shop-wishlist-only" type="checkbox" style="width:16px;height:16px;accent-color:var(--accent-gold);">
+          <span>Saved Wishlist Only</span>
+        </label>
+
+        <button id="shop-reset-btn" type="button" class="btn-secondary" style="width:100%;">Reset Filters</button>
+      </aside>
+
+      <section id="shop-product-grid" class="shop-sections" aria-label="Men's Garments Catalog by Category">
+        <!-- Populated as 8 category sections by js/shop.js -->
+      </section>
+    </div>
+  </main>
+
+  <footer class="inner-footer">
+    <div class="inner-footer__top">
+      <div>
+        <a href="index.html" class="brand-logo" style="font-size:34px;color:var(--footer-text);" translate="no">MAREN</a>
+        <p style="font-size:13px;line-height:1.6;margin:12px 0 0;color:#5a5d65;">Men's Streetwear, Sportswear &amp; Casual essentials engineered in Alexandria, Egypt.</p>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Collections</h3>
+        <a href="shop.html?category=Sweatshirts">Sweatshirts</a>
+        <a href="shop.html?category=Jackets">Jackets</a>
+        <a href="shop.html?category=Sneakers">Sneakers</a>
+        <a href="shop.html?category=Sportswear">Sportswear</a>
+        <a href="shop.html?category=Jeans">Jeans</a>
+        <a href="shop.html?category=Sweatpants">Sweatpants</a>
+        <a href="shop.html?category=T-Shirts">T-Shirts</a>
+        <a href="shop.html?category=Caps">Caps</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Store</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Craft</a>
+        <a href="cart.html">Shopping Bag</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Account</h3>
+        <a href="login.html">Sign In</a>
+        <a href="register.html">Create Account</a>
+        <a href="about.html#contact-form">Contact Stylist</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Atelier</h3>
+        <span>+20 3 570 5577</span>
+        <span>Egypt, Alexandria</span>
+        <span>hello@marenwear.com</span>
+      </div>
+    </div>
+    <div class="inner-footer__bottom">
+      <div class="inner-footer__bottom-inner" style="width:100%;">
+        <p style="margin:0;font-size:14px;">&copy; 2026 Maren Apparel House. All Rights Reserved.</p>
+        <div style="display:flex;gap:16px;font-size:13px;">
+          <a href="shop.html">Catalog</a>
+          <a href="about.html">Craftsmanship</a>
+          <a href="cart.html">Bag</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

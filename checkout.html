@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — MAREN Men's Apparel</title>
+  <meta name="description" content="Complete your MAREN men's apparel order with shipping selection and instant demo order confirmation.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23ffa600'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var param = params.get('theme');
+      var saved = null;
+      try { saved = window.localStorage.getItem('maren_theme'); } catch (e) {}
+      var theme = (param === 'light' || param === 'dark') ? param : ((saved === 'light' || saved === 'dark') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="inner-header">
+    <div class="inner-header__bar">
+      <a href="index.html" class="brand-logo inner-header__logo" translate="no">MAREN</a>
+      <nav class="inner-header__nav" aria-label="Main Navigation">
+        <a href="index.html" class="inner-nav-link">Home</a>
+        <a href="shop.html" class="inner-nav-link">Shop</a>
+        <a href="about.html" class="inner-nav-link">About</a>
+        <a href="login.html" class="inner-nav-link" data-account-label>Account</a>
+      </nav>
+      <div class="inner-header__actions">
+        <button type="button" class="btn-outline-sm" data-theme-toggle aria-label="Toggle theme">
+          <span data-theme-label>Light</span>
+        </button>
+        <a href="cart.html" class="btn-outline-sm" aria-label="Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-pill-count tabular-nums" data-cart-count>0</span>
+        </a>
+        <button type="button" class="inner-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="inner-mobile-nav" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+    <nav id="inner-mobile-nav" class="inner-mobile-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="inner-nav-link">Home</a>
+      <a href="shop.html" class="inner-nav-link">Shop</a>
+      <a href="about.html" class="inner-nav-link">About</a>
+      <a href="cart.html" class="inner-nav-link">Shopping Bag</a>
+      <a href="login.html" class="inner-nav-link">Account</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="inner-main">
+    <div class="page-intro">
+      <div>
+        <p class="section-eyebrow">Secure Order</p>
+        <h1 class="page-intro__title">Checkout</h1>
+      </div>
+      <a href="cart.html" class="btn-secondary">Back to Bag</a>
+    </div>
+
+    <div id="checkout-layout" class="cart-layout">
+      <form id="checkout-form" novalidate style="display:flex;flex-direction:column;gap:28px;">
+        <section class="summary-card" aria-labelledby="ship-heading">
+          <h2 id="ship-heading" style="font-family:var(--font-display);font-size:22px;margin:0;">Shipping Details</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+            <div class="form-field">
+              <label for="co-name" class="form-label">Full Name</label>
+              <input id="co-name" name="fullName" type="text" class="form-input" placeholder="Karim Mansour…" autocomplete="name">
+              <span id="co-name-error" class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="co-email" class="form-label">Email Address</label>
+              <input id="co-email" name="email" type="email" class="form-input" placeholder="karim@example.com…" autocomplete="email" spellcheck="false">
+              <span id="co-email-error" class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="co-phone" class="form-label">Phone Number</label>
+            <input id="co-phone" name="phone" type="tel" class="form-input" placeholder="+20 100 555 0199…" autocomplete="tel">
+            <span id="co-phone-error" class="form-error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="co-address" class="form-label">Street Address</label>
+            <input id="co-address" name="address" type="text" class="form-input" placeholder="42 Mercer St, Apt 4B…" autocomplete="street-address">
+            <span id="co-address-error" class="form-error"></span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-field">
+              <label for="co-city" class="form-label">City</label>
+              <input id="co-city" name="city" type="text" class="form-input" placeholder="Alexandria…" autocomplete="address-level2">
+              <span id="co-city-error" class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="co-postal" class="form-label">Postal / ZIP Code</label>
+              <input id="co-postal" name="postalCode" type="text" class="form-input" placeholder="21500…" autocomplete="postal-code">
+              <span id="co-postal-error" class="form-error"></span>
+            </div>
+          </div>
+
+          <div>
+            <span class="form-label" style="display:block;margin-bottom:8px;">Delivery Speed</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <label for="ship-standard" style="border:1px solid var(--border-strong);padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;">
+                <input id="ship-standard" type="radio" name="shippingMethod" value="standard" checked style="accent-color:var(--accent-gold);">
+                <span>Standard (3–5 days, Free over $200)</span>
+              </label>
+              <label for="ship-express" style="border:1px solid var(--border-strong);padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;">
+                <input id="ship-express" type="radio" name="shippingMethod" value="express" style="accent-color:var(--accent-gold);">
+                <span>Express Air ($25)</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="summary-card" aria-labelledby="pay-heading">
+          <h2 id="pay-heading" style="font-family:var(--font-display);font-size:22px;margin:0;">Demo Payment Details</h2>
+          <div class="form-field">
+            <label for="co-card" class="form-label">Card Number (Demo Validation)</label>
+            <input id="co-card" name="cardNumber" type="text" inputmode="numeric" class="form-input" placeholder="4242 4242 4242 4242…" autocomplete="cc-number">
+            <span id="co-card-error" class="form-error"></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-field">
+              <label for="co-exp" class="form-label">Expiry (MM/YY)</label>
+              <input id="co-exp" name="expiry" type="text" inputmode="numeric" class="form-input" placeholder="08/29…" autocomplete="cc-exp">
+              <span id="co-exp-error" class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="co-cvc" class="form-label">CVC</label>
+              <input id="co-cvc" name="cvc" type="text" inputmode="numeric" class="form-input" placeholder="424…" autocomplete="cc-csc">
+              <span id="co-cvc-error" class="form-error"></span>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:6px;">Place Order</button>
+        </section>
+      </form>
+
+      <aside class="summary-card" aria-label="Order Review">
+        <h2 style="font-family:var(--font-display);font-size:22px;margin:0;">Bag Breakdown</h2>
+        <div id="checkout-summary-items" style="display:flex;flex-direction:column;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--border-hairline);"></div>
+        <div class="summary-row"><span>Subtotal</span><strong id="checkout-subtotal" class="tabular-nums">$0</strong></div>
+        <div class="summary-row"><span>Promo Discount</span><strong id="checkout-discount" class="tabular-nums">$0</strong></div>
+        <div class="summary-row"><span>Shipping</span><strong id="checkout-shipping" class="tabular-nums">$0</strong></div>
+        <div class="summary-row summary-row--total"><span>Total</span><span id="checkout-total" class="tabular-nums">$0</span></div>
+      </aside>
+    </div>
+
+    <section id="order-confirmation" class="summary-card" style="display:none;max-width:680px;margin:24px auto;" aria-live="polite">
+      <p class="section-eyebrow">Order Confirmed</p>
+      <h2 style="font-family:var(--font-display);font-size:32px;margin:0;">Thank You for Your Order <span id="conf-order-id" class="tabular-nums" style="color:var(--accent-gold);"></span></h2>
+      <p id="conf-order-meta" style="color:var(--text-muted);font-size:14px;margin:0;"></p>
+      <ul id="conf-order-items" style="list-style:none;padding:0;margin:12px 0;"></ul>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="shop.html" class="btn-primary">Continue Shopping</a>
+        <a href="login.html" class="btn-secondary">View Order History</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="inner-footer">
+    <div class="inner-footer__top">
+      <div>
+        <a href="index.html" class="brand-logo" style="font-size:34px;color:var(--footer-text);" translate="no">MAREN</a>
+        <p style="font-size:13px;line-height:1.6;margin:12px 0 0;color:#5a5d65;">Men's Streetwear, Sportswear &amp; Casual essentials engineered in Alexandria, Egypt.</p>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Collections</h3>
+        <a href="shop.html?category=Sweatshirts">Sweatshirts</a>
+        <a href="shop.html?category=Jackets">Jackets</a>
+        <a href="shop.html?category=Sneakers">Sneakers</a>
+        <a href="shop.html?category=Sportswear">Sportswear</a>
+        <a href="shop.html?category=Jeans">Jeans</a>
+        <a href="shop.html?category=Sweatpants">Sweatpants</a>
+        <a href="shop.html?category=T-Shirts">T-Shirts</a>
+        <a href="shop.html?category=Caps">Caps</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Store</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Craft</a>
+        <a href="cart.html">Shopping Bag</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Account</h3>
+        <a href="login.html">Sign In</a>
+        <a href="register.html">Create Account</a>
+        <a href="about.html#contact-form">Contact Stylist</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Atelier</h3>
+        <span>+20 3 570 5577</span>
+        <span>Egypt, Alexandria</span>
+        <span>hello@marenwear.com</span>
+      </div>
+    </div>
+    <div class="inner-footer__bottom">
+      <div class="inner-footer__bottom-inner" style="width:100%;">
+        <p style="margin:0;font-size:14px;">&copy; 2026 Maren Apparel House. All Rights Reserved.</p>
+        <div style="display:flex;gap:16px;font-size:13px;">
+          <a href="shop.html">Catalog</a>
+          <a href="about.html">Craftsmanship</a>
+          <a href="cart.html">Bag</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

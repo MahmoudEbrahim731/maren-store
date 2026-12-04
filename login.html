@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Sign In — MAREN Men's Apparel</title>
+  <meta name="description" content="Sign in to your MAREN menswear account to view order history and saved preferences.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23ffa600'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var param = params.get('theme');
+      var saved = null;
+      try { saved = window.localStorage.getItem('maren_theme'); } catch (e) {}
+      var theme = (param === 'light' || param === 'dark') ? param : ((saved === 'light' || saved === 'dark') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="inner-header">
+    <div class="inner-header__bar">
+      <a href="index.html" class="brand-logo inner-header__logo" translate="no">MAREN</a>
+      <nav class="inner-header__nav" aria-label="Main Navigation">
+        <a href="index.html" class="inner-nav-link">Home</a>
+        <a href="shop.html" class="inner-nav-link">Shop</a>
+        <a href="about.html" class="inner-nav-link">About</a>
+        <a href="login.html" class="inner-nav-link is-active" data-account-label>Account</a>
+      </nav>
+      <div class="inner-header__actions">
+        <button type="button" class="btn-outline-sm" data-theme-toggle aria-label="Toggle theme">
+          <span data-theme-label>Light</span>
+        </button>
+        <a href="cart.html" class="btn-outline-sm" aria-label="Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-pill-count tabular-nums" data-cart-count>0</span>
+        </a>
+        <button type="button" class="inner-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="inner-mobile-nav" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+    <nav id="inner-mobile-nav" class="inner-mobile-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="inner-nav-link">Home</a>
+      <a href="shop.html" class="inner-nav-link">Shop</a>
+      <a href="about.html" class="inner-nav-link">About</a>
+      <a href="cart.html" class="inner-nav-link">Shopping Bag</a>
+      <a href="login.html" class="inner-nav-link is-active">Account</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="inner-main">
+    <section id="login-form-card" class="auth-shell" aria-labelledby="login-title">
+      <p class="section-eyebrow" style="font-size:13px;">Customer Portal</p>
+      <h1 id="login-title" style="font-family:var(--font-display);font-size:32px;margin:8px 0 8px;">Sign In to MAREN</h1>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 24px;">Access your menswear orders, fit notes, and saved wishlist items.</p>
+
+      <form id="login-form" novalidate style="display:flex;flex-direction:column;gap:16px;">
+        <div class="form-field">
+          <label for="login-email" class="form-label">Email Address</label>
+          <input id="login-email" name="email" type="email" class="form-input" placeholder="member@marenwear.com…" autocomplete="email" spellcheck="false">
+          <span id="login-email-error" class="form-error"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="login-password" class="form-label">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" name="password" type="password" class="form-input" placeholder="Enter your password…" autocomplete="current-password" style="padding-right:64px;">
+            <button type="button" class="password-toggle" data-toggle-password="login-password" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+          <span id="login-password-error" class="form-error"></span>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">Sign In</button>
+      </form>
+
+      <p style="font-size:13px;color:var(--text-muted);margin:20px 0 0;text-align:center;">
+        New to MAREN? <a href="register.html" style="color:var(--accent-gold);font-weight:600;text-decoration:underline;">Create an account</a>
+      </p>
+    </section>
+
+    <section id="member-session-card" class="auth-shell" style="display:none;max-width:620px;" aria-labelledby="member-title">
+      <p class="section-eyebrow" style="font-size:13px;">Active Member Session</p>
+      <h2 id="member-title" style="font-family:var(--font-display);font-size:32px;margin:8px 0 16px;">Welcome, <span id="session-user-name"></span></h2>
+      <div style="padding:16px;background:var(--surface-2);border:1px solid var(--border-hairline);font-size:14px;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+        <div><strong>Email:</strong> <span id="session-user-email"></span></div>
+        <div><strong>Preferred Line:</strong> <span id="session-user-line"></span></div>
+      </div>
+
+      <h2 style="font-family:var(--font-display);font-size:22px;margin:0 0 10px;">Recent Orders</h2>
+      <ul id="session-orders-list" style="list-style:none;padding:0;margin:0 0 24px;"></ul>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="shop.html" class="btn-primary">Shop Men's Collection</a>
+        <button id="logout-btn" type="button" class="btn-secondary">Sign Out</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="inner-footer">
+    <div class="inner-footer__top">
+      <div>
+        <a href="index.html" class="brand-logo" style="font-size:34px;color:var(--footer-text);" translate="no">MAREN</a>
+        <p style="font-size:13px;line-height:1.6;margin:12px 0 0;color:#5a5d65;">Men's Streetwear, Sportswear &amp; Casual essentials engineered in Alexandria, Egypt.</p>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Collections</h3>
+        <a href="shop.html?category=Sweatshirts">Sweatshirts</a>
+        <a href="shop.html?category=Jackets">Jackets</a>
+        <a href="shop.html?category=Sneakers">Sneakers</a>
+        <a href="shop.html?category=Sportswear">Sportswear</a>
+        <a href="shop.html?category=Jeans">Jeans</a>
+        <a href="shop.html?category=Sweatpants">Sweatpants</a>
+        <a href="shop.html?category=T-Shirts">T-Shirts</a>
+        <a href="shop.html?category=Caps">Caps</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Store</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Craft</a>
+        <a href="cart.html">Shopping Bag</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Account</h3>
+        <a href="login.html">Sign In</a>
+        <a href="register.html">Create Account</a>
+        <a href="about.html#contact-form">Contact Stylist</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Atelier</h3>
+        <span>+20 3 570 5577</span>
+        <span>Egypt, Alexandria</span>
+        <span>hello@marenwear.com</span>
+      </div>
+    </div>
+    <div class="inner-footer__bottom">
+      <div class="inner-footer__bottom-inner" style="width:100%;">
+        <p style="margin:0;font-size:14px;">&copy; 2026 Maren Apparel House. All Rights Reserved.</p>
+        <div style="display:flex;gap:16px;font-size:13px;">
+          <a href="shop.html">Catalog</a>
+          <a href="about.html">Craftsmanship</a>
+          <a href="cart.html">Bag</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAREN — Men's Streetwear, Sportswear &amp; Casual Apparel</title>
+  <meta name="description" content="Men's streetwear, performance sportswear, and everyday casual essentials built from heavyweight cotton, tech fleece, and organic twill.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23ffa600'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var param = params.get('theme');
+      var saved = null;
+      try { saved = window.localStorage.getItem('maren_theme'); } catch (e) {}
+      var theme = (param === 'light' || param === 'dark')
+        ? param
+        : ((saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="page-canvas">
+
+    <!-- 1. Hero & Header (0px - 785px) -->
+    <section id="home" class="hero-section" aria-label="Men's Streetwear, Sportswear and Casual Collection">
+      <img class="hero-bg-img" src="assets/images/hero-banner.jpg" alt="MAREN Men's Streetwear, Sportswear, and Casual architectural lookbook" width="1280" height="785">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-radial-glow" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <a href="index.html" class="brand-logo site-header__logo" translate="no">MAREN</a>
+        <nav class="site-header__nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="shop.html" class="nav-link">Shop</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="cart.html" class="nav-link">Bag (<span class="tabular-nums" data-cart-count>0</span>)</a>
+          <a href="login.html" class="nav-link" data-account-label>Account</a>
+        </nav>
+        <a href="shop.html" class="btn-header site-header__cta">Shop Now</a>
+        <img class="site-header__rule" src="assets/icons/dark/line-hero.svg" alt="" aria-hidden="true">
+      </header>
+
+      <h1 class="hero-title">Men's Street, Sport &amp; Casual – Built Daily</h1>
+      <p class="hero-subtitle">Heavyweight fleece, technical active layers, and relaxed casual cuts for everyday wear.</p>
+
+      <a href="#about" class="hero-scroll-btn" aria-label="Scroll to collections">
+        <img src="assets/icons/dark/hero-chevron-down.svg" alt="" width="23" height="23">
+      </a>
+    </section>
+
+    <!-- 2. About Us & Experience Badge (885px - 1105px) -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="experience-badge" aria-label="35 Years of experience">
+        <div class="experience-badge__frame" aria-hidden="true"></div>
+        <div class="experience-badge__inner" aria-hidden="true"></div>
+        <div class="experience-badge__notch-top" aria-hidden="true"></div>
+        <div class="experience-badge__notch-bottom" aria-hidden="true"></div>
+        <span class="experience-badge__number">35</span>
+        <span class="experience-badge__caption">Years<br>of experience</span>
+      </div>
+
+      <p class="section-eyebrow about-eyebrow">About Us</p>
+      <h2 id="about-heading" class="about-heading">Who We Are: Men's Street, Sport &amp; Casual Apparel</h2>
+      <p class="about-copy">
+        At our core, we build modern menswear designed to move seamlessly between street, gym, and weekend. With a focus on heavyweight loopback cotton, moisture-wicking tech fleece, and garment-dyed twill, we craft men's streetwear, sportswear, and casual staples that hold their shape. Our commitment is straightforward: reliable fit, durable fabrics, and clean silhouettes made for every hour of a man's day.
+      </p>
+    </section>
+
+    <!-- 3. Four Men's Category Showcase Cards (1263px - 1636px) -->
+    <section id="collections" class="collections-row" aria-label="Men's Apparel Categories">
+      <a href="shop.html?category=Sweatshirts" class="collection-card">
+        <img class="collection-card__img" src="assets/images/cat-streetwear.jpg" alt="Men's heavyweight sweatshirts and hoodies" width="254" height="373">
+        <div class="collection-card__overlay collection-card__overlay--tailoring" aria-hidden="true"></div>
+        <h3 class="collection-card__label">Sweatshirts</h3>
+      </a>
+      <a href="shop.html?category=Jackets" class="collection-card">
+        <img class="collection-card__img" src="assets/images/atelier-showcase.jpg" alt="Men's jackets and structured outerwear rack" width="254" height="373">
+        <div class="collection-card__overlay collection-card__overlay--outerwear" aria-hidden="true"></div>
+        <h3 class="collection-card__label">Jackets</h3>
+      </a>
+      <a href="shop.html?category=Sportswear" class="collection-card">
+        <img class="collection-card__img" src="assets/images/prod-sportswear-1.jpg" alt="Men's technical compression sportswear" width="254" height="373">
+        <div class="collection-card__overlay collection-card__overlay--knitwear" aria-hidden="true"></div>
+        <h3 class="collection-card__label">Sportswear</h3>
+      </a>
+      <a href="shop.html?category=Sneakers" class="collection-card">
+        <img class="collection-card__img" src="assets/images/products/sneakers/mrn-sn-01-c1.jpg" alt="Men's leather court sneakers" width="254" height="373">
+        <div class="collection-card__overlay collection-card__overlay--footwear" aria-hidden="true"></div>
+        <h3 class="collection-card__label">Sneakers</h3>
+      </a>
+    </section>
+
+    <!-- 4. Our Services (1748px - 2358px) -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="services-header">
+        <p class="services-eyebrow">Our Services</p>
+        <h2 id="services-heading" class="services-heading">Built For Fit, Performance, And Wear</h2>
+      </div>
+
+      <div class="services-row-1">
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-window.svg" data-theme-icon data-dark-src="assets/icons/dark/service-window.svg" data-light-src="assets/icons/light/service-window.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Street Drops</h3>
+          <p class="service-item__desc">Small-batch boxy 450gsm hoodies, ripstop cargos, and waxed work jackets released seasonally in numbered runs.</p>
+        </article>
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-window.svg" data-theme-icon data-dark-src="assets/icons/dark/service-window.svg" data-light-src="assets/icons/light/service-window.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Tech Fabrics</h3>
+          <p class="service-item__desc">Four-way stretch moisture-wicking interlock knit and laser-vented panels engineered for intense training sessions.</p>
+        </article>
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-window.svg" data-theme-icon data-dark-src="assets/icons/dark/service-window.svg" data-light-src="assets/icons/light/service-window.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Casual Cuts</h3>
+          <p class="service-item__desc">Pre-shrunk enzyme-washed cotton overshirts, Pima polos, and waffle crewnecks tailored for clean daily layering.</p>
+        </article>
+      </div>
+
+      <div class="services-row-2">
+        <article class="service-item">
+          <img class="service-item__icon service-item__icon--lg" src="assets/icons/dark/service-laundry.svg" data-theme-icon data-dark-src="assets/icons/dark/service-laundry.svg" data-light-src="assets/icons/light/service-laundry.svg" alt="" width="36" height="36">
+          <h3 class="service-item__title">Pre-Shrunk</h3>
+          <p class="service-item__desc">Every fleece and jersey piece undergoes controlled cold-water enzyme washing so sizing stays consistent wash after wash.</p>
+        </article>
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-concierge.svg" data-theme-icon data-dark-src="assets/icons/dark/service-concierge.svg" data-light-src="assets/icons/light/service-concierge.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Fit Guide</h3>
+          <p class="service-item__desc">Detailed chest, shoulder, and inseam specs across S to XXL so men can lock in oversized or athletic fits accurately.</p>
+        </article>
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-window.svg" data-theme-icon data-dark-src="assets/icons/dark/service-window.svg" data-light-src="assets/icons/light/service-window.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Fast Dispatch</h3>
+          <p class="service-item__desc">Same-day warehouse dispatch on orders placed before 4 PM with complimentary shipping over $200.</p>
+        </article>
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-window.svg" data-theme-icon data-dark-src="assets/icons/dark/service-window.svg" data-light-src="assets/icons/light/service-window.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Hemming</h3>
+          <p class="service-item__desc">Complimentary trouser and cargo leg hemming included at all flagship locations within forty-eight hours.</p>
+        </article>
+      </div>
+
+      <div class="services-row-3">
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-spa-line.svg" data-theme-icon data-dark-src="assets/icons/dark/service-spa-line.svg" data-light-src="assets/icons/light/service-spa-line.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Heavy Terry</h3>
+          <p class="service-item__desc">450gsm combed ring-spun loopback cotton milled for crisp shoulder drape and year-round street durability.</p>
+        </article>
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-window.svg" data-theme-icon data-dark-src="assets/icons/dark/service-window.svg" data-light-src="assets/icons/light/service-window.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">30-Day Swap</h3>
+          <p class="service-item__desc">Free instant size exchanges and thirty-day returns on all unworn garments with original tags attached.</p>
+        </article>
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-window.svg" data-theme-icon data-dark-src="assets/icons/dark/service-window.svg" data-light-src="assets/icons/light/service-window.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Mill Provenance</h3>
+          <p class="service-item__desc">Traceable Japanese ripstop nylon, Australian merino wool, and organic Turkish cotton certified per garment batch.</p>
+        </article>
+        <article class="service-item">
+          <img class="service-item__icon" src="assets/icons/dark/service-window.svg" data-theme-icon data-dark-src="assets/icons/dark/service-window.svg" data-light-src="assets/icons/light/service-window.svg" alt="" width="34" height="34">
+          <h3 class="service-item__title">Kit Bundles</h3>
+          <p class="service-item__desc">Pair Streetwear hoodies, Sportswear track layers, and Casual overshirts with code FIT15 for 15% savings.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Why Choose Us + Editorial Image + FAQ (2491px - 2929px) -->
+    <section id="why-us" aria-labelledby="why-heading">
+      <div class="why-image-wrap">
+        <img class="why-image" src="assets/images/atelier-showcase.jpg" alt="MAREN men's garment studio rail" width="471" height="438">
+      </div>
+      <img class="why-award-symbol" src="assets/icons/dark/award-symbol.svg" data-theme-icon data-dark-src="assets/icons/dark/award-symbol.svg" data-light-src="assets/icons/light/award-symbol.svg" alt="" width="57" height="47" aria-hidden="true">
+
+      <p class="section-eyebrow why-eyebrow">Why Choose Us</p>
+      <h2 id="why-heading" class="section-heading why-heading">Unmatched Fabric, Fit, And Service</h2>
+
+      <div class="faq-list" role="region" aria-label="Frequently Asked Questions">
+        <div class="faq-item">
+          <button type="button" class="faq-item__trigger" aria-expanded="false">
+            <span class="faq-item__question">What fabrics power your three men's lines?</span>
+            <img class="faq-item__chevron" src="assets/icons/dark/faq-chevron-down.svg" data-theme-icon data-dark-src="assets/icons/dark/faq-chevron-down.svg" data-light-src="assets/icons/light/faq-chevron-down.svg" alt="" width="23" height="23">
+          </button>
+          <div class="faq-item__panel">
+            <p class="faq-item__answer">Streetwear uses 450gsm organic cotton fleece and ripstop nylon; Sportswear runs on 265gsm moisture-wicking tech knit; Casual features brushed twill and merino wool.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-item__trigger" aria-expanded="false">
+            <span class="faq-item__question">How do Streetwear vs Sportswear fits differ?</span>
+            <img class="faq-item__chevron" src="assets/icons/dark/faq-chevron-down.svg" data-theme-icon data-dark-src="assets/icons/dark/faq-chevron-down.svg" data-light-src="assets/icons/light/faq-chevron-down.svg" alt="" width="23" height="23">
+          </button>
+          <div class="faq-item__panel">
+            <p class="faq-item__answer">Streetwear cuts feature relaxed drop shoulders and wider legs, Sportswear uses tapered athletic blocks, and Casual offers a clean structured standard fit from S to XXL.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-item__trigger" aria-expanded="false">
+            <span class="faq-item__question">Are returns and size exchanges free?</span>
+            <img class="faq-item__chevron" src="assets/icons/dark/faq-chevron-down.svg" data-theme-icon data-dark-src="assets/icons/dark/faq-chevron-down.svg" data-light-src="assets/icons/light/faq-chevron-down.svg" alt="" width="23" height="23">
+          </button>
+          <div class="faq-item__panel">
+            <p class="faq-item__answer">Yes. Unworn garments and sneakers with original woven tags qualify for free size swaps or full returns within thirty days of delivery.</p>
+          </div>
+        </div>
+
+        <div class="faq-item is-open">
+          <button type="button" class="faq-item__trigger" aria-expanded="true">
+            <span class="faq-item__question">How can I order?</span>
+            <img class="faq-item__chevron" src="assets/icons/dark/faq-chevron-down.svg" data-theme-icon data-dark-src="assets/icons/dark/faq-chevron-down.svg" data-light-src="assets/icons/light/faq-chevron-down.svg" alt="" width="23" height="23">
+          </button>
+          <div class="faq-item__panel">
+            <p class="faq-item__answer">Ordering is simple through our online catalog. Filter by Streetwear, Sportswear, or Casual, pick your size S–XXL, and apply code FIT15 at checkout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Testimonials (3041px - 3428px) -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <p class="section-eyebrow testimonials-eyebrow">Testimonials</p>
+      <h2 id="testimonials-heading" class="section-heading testimonials-heading">What Our Clients Say</h2>
+
+      <div class="carousel-controls">
+        <button id="testimonials-prev" type="button" class="carousel-arrow" aria-label="Previous testimonials">
+          <img src="assets/icons/dark/arrow-left.svg" data-theme-icon data-dark-src="assets/icons/dark/arrow-left.svg" data-light-src="assets/icons/light/arrow-left.svg" alt="" width="35" height="35">
+        </button>
+        <button id="testimonials-next" type="button" class="carousel-arrow carousel-arrow--next" aria-label="Next testimonials">
+          <img src="assets/icons/dark/arrow-right.svg" data-theme-icon data-dark-src="assets/icons/dark/arrow-right.svg" data-light-src="assets/icons/light/arrow-right.svg" alt="" width="35" height="35">
+        </button>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <img class="testimonial-card__watermark" src="assets/images/card-watermark.png" alt="" width="542" height="229" aria-hidden="true">
+          <div class="testimonial-card__google" aria-hidden="true">
+            <img src="assets/icons/dark/google-g.svg" alt="" width="22" height="22">
+          </div>
+          <div class="testimonial-card__content">
+            <div class="testimonial-card__header">
+              <img class="testimonial-card__avatar" src="assets/images/avatar-1.jpg" alt="Stephen portrait" width="74" height="74">
+              <div class="testimonial-card__meta">
+                <h3 class="testimonial-card__name">Stephen</h3>
+                <div class="testimonial-card__sub">
+                  <span class="testimonial-card__role">Verified Buyer</span>
+                  <span class="testimonial-card__count">27 reviews</span>
+                </div>
+                <div class="testimonial-card__rating-row">
+                  <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                  </div>
+                  <span class="testimonial-card__date">6 months ago</span>
+                </div>
+              </div>
+            </div>
+            <p class="testimonial-card__quote">The 450gsm hoodie weight is unreal, the stitching held cleanly after ten washes, and the boxy cut sits just right.</p>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <img class="testimonial-card__watermark" src="assets/images/card-watermark.png" alt="" width="542" height="229" aria-hidden="true">
+          <div class="testimonial-card__google" aria-hidden="true">
+            <img src="assets/icons/dark/google-g.svg" alt="" width="22" height="22">
+          </div>
+          <div class="testimonial-card__content">
+            <div class="testimonial-card__header">
+              <img class="testimonial-card__avatar" src="assets/images/avatar-2.jpg" alt="Robert portrait" width="74" height="75">
+              <div class="testimonial-card__meta">
+                <h3 class="testimonial-card__name">Robert</h3>
+                <div class="testimonial-card__sub">
+                  <span class="testimonial-card__role">Style Member</span>
+                  <span class="testimonial-card__count">27 reviews</span>
+                </div>
+                <div class="testimonial-card__rating-row">
+                  <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                    <img class="testimonial-card__star" src="assets/icons/dark/star.svg" alt="">
+                  </div>
+                  <span class="testimonial-card__date">6 months ago</span>
+                </div>
+              </div>
+            </div>
+            <p class="testimonial-card__quote">Ordered the Aero-Tech half-zip and twill overshirt—breathable on morning runs and sharp enough for casual dinners.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="carousel-dots testimonials-dots" role="group" aria-label="Testimonial slides">
+        <button type="button" class="carousel-dot" aria-label="Slide 1" aria-pressed="false"></button>
+        <button type="button" class="carousel-dot" aria-label="Slide 2" aria-pressed="false"></button>
+        <button type="button" class="carousel-dot is-active" aria-label="Slide 3" aria-pressed="true"></button>
+        <button type="button" class="carousel-dot" aria-label="Slide 4" aria-pressed="false"></button>
+      </div>
+    </section>
+
+    <!-- 7. Flagship Boutiques / Service Areas (3508px - 4327px) -->
+    <section id="locations" aria-labelledby="locations-heading">
+      <p class="section-eyebrow locations-eyebrow">Service Areas</p>
+      <h2 id="locations-heading" class="section-heading locations-heading">Explore Our Men's Flagship Boutiques</h2>
+      <p class="locations-intro">
+        Visit our flagship spaces showcasing full Streetwear drops, Sportswear performance kits, and Casual wardrobe staples. Try fabrics in person, adjust trouser lengths, and build your daily rotation with our menswear specialists.
+      </p>
+
+      <div class="locations-showcase">
+        <img class="locations-line" src="assets/icons/dark/line-location.svg" data-theme-icon data-dark-src="assets/icons/dark/line-location.svg" data-light-src="assets/icons/light/line-location.svg" alt="" aria-hidden="true">
+
+        <div class="locations-img-left locations-img-dim">
+          <img id="boutique-img-left" src="assets/images/boutique-side-2.jpg" alt="MAREN San Stefano menswear gallery" width="451" height="317">
+        </div>
+
+        <div class="locations-img-main">
+          <img id="boutique-img-main" src="assets/images/boutique-main.jpg" alt="MAREN Alexandria Flagship Menswear Store" width="663" height="467">
+        </div>
+
+        <div class="locations-img-right locations-img-dim">
+          <img id="boutique-img-right" src="assets/images/boutique-side-1.jpg" alt="MAREN Smouha menswear showroom" width="663" height="467">
+        </div>
+
+        <h3 id="boutique-city-title" class="locations-city-title">Alexandria</h3>
+        <div id="boutique-active-bar" class="locations-active-bar" aria-hidden="true"></div>
+        <button id="boutique-cycle-btn" type="button" class="locations-caption-btn">Find<br>your boutique</button>
+      </div>
+    </section>
+
+    <!-- 8. Bottom CTA Banner (4446px - 4668px) -->
+    <section id="contact" class="cta-banner" aria-label="Browse Men's Catalog">
+      <p class="cta-banner__text">
+        Build your daily menswear rotation effortlessly—explore Streetwear, Sportswear, and Casual essentials engineered for lasting comfort.
+      </p>
+      <a href="shop.html" class="cta-banner__btn">Browse Our Full Men's Collection Today</a>
+    </section>
+
+    <!-- 9. Footer (4612px - 4888px) -->
+    <footer id="footer" class="site-footer">
+      <a href="index.html" class="brand-logo site-footer__logo" translate="no">MAREN</a>
+
+      <div class="site-footer__col-1">
+        <a href="index.html" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>Home</span></a>
+        <a href="shop.html" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>Shop</span></a>
+        <a href="about.html" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>About Us</span></a>
+      </div>
+
+      <div class="site-footer__col-2">
+        <a href="cart.html" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>Shopping Bag</span></a>
+        <a href="checkout.html" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>Checkout</span></a>
+        <a href="register.html" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>Register</span></a>
+      </div>
+
+      <div class="site-footer__col-3">
+        <h3 class="site-footer__contact-title">Contact Info</h3>
+        <a href="tel:+2035705577" class="site-footer__contact-row">
+          <img class="site-footer__phone-icon" src="assets/icons/dark/footer-phone.svg" alt="" width="16" height="16">
+          <span>+20 3 570 5577</span>
+        </a>
+        <div class="site-footer__contact-row">
+          <img class="site-footer__pin-icon" src="assets/icons/dark/footer-pin.svg" alt="" width="12" height="12">
+          <span>Egypt, Alexandria</span>
+        </div>
+      </div>
+
+      <div class="site-footer__col-4">
+        <a href="about.html#contact-form" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>hello@marenwear.com</span></a>
+        <a href="about.html#contact-form" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>support@marenwear.com</span></a>
+        <a href="about.html#contact-form" class="site-footer__link-row"><span class="site-footer__bullet" aria-hidden="true"></span><span>orders@marenwear.com</span></a>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__copyright">&copy; 2026 Maren Apparel House. All Rights Reserved.</p>
+        <div class="site-footer__socials">
+          <a href="about.html" class="site-footer__social-btn" aria-label="LinkedIn">
+            <img class="site-footer__social-bg" src="assets/icons/dark/social-linkedin.svg" alt="" width="41" height="41">
+          </a>
+          <a href="about.html" class="site-footer__social-btn" aria-label="Instagram">
+            <img class="site-footer__social-bg" src="assets/icons/dark/social-instagram.svg" alt="" width="41" height="41">
+          </a>
+          <a href="about.html" class="site-footer__social-btn" aria-label="Facebook">
+            <img class="site-footer__social-bg" src="assets/icons/dark/social-facebook.svg" alt="" width="41" height="41">
+            <img class="site-footer__social-fg" src="assets/icons/dark/social-facebook-inner.svg" alt="" width="20" height="20">
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

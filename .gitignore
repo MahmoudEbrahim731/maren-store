@@ -1,0 +1,30 @@
+# macOS & Windows OS junk
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+
+# Editor & IDE junk
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+*.sublime-workspace
+*.sublime-project
+
+# Logs, environment & local archives
+*.log
+.env
+.env.*
+*.rar
+*.zip
+
+# Local agent tooling
+.agent/

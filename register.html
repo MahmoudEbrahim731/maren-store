@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — MAREN Men's Apparel</title>
+  <meta name="description" content="Create a MAREN member profile for early Streetwear drops, Sportswear packs, and saved sizing.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23ffa600'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var param = params.get('theme');
+      var saved = null;
+      try { saved = window.localStorage.getItem('maren_theme'); } catch (e) {}
+      var theme = (param === 'light' || param === 'dark') ? param : ((saved === 'light' || saved === 'dark') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="inner-header">
+    <div class="inner-header__bar">
+      <a href="index.html" class="brand-logo inner-header__logo" translate="no">MAREN</a>
+      <nav class="inner-header__nav" aria-label="Main Navigation">
+        <a href="index.html" class="inner-nav-link">Home</a>
+        <a href="shop.html" class="inner-nav-link">Shop</a>
+        <a href="about.html" class="inner-nav-link">About</a>
+        <a href="login.html" class="inner-nav-link is-active" data-account-label>Account</a>
+      </nav>
+      <div class="inner-header__actions">
+        <button type="button" class="btn-outline-sm" data-theme-toggle aria-label="Toggle theme">
+          <span data-theme-label>Light</span>
+        </button>
+        <a href="cart.html" class="btn-outline-sm" aria-label="Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-pill-count tabular-nums" data-cart-count>0</span>
+        </a>
+        <button type="button" class="inner-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="inner-mobile-nav" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+    <nav id="inner-mobile-nav" class="inner-mobile-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="inner-nav-link">Home</a>
+      <a href="shop.html" class="inner-nav-link">Shop</a>
+      <a href="about.html" class="inner-nav-link">About</a>
+      <a href="cart.html" class="inner-nav-link">Shopping Bag</a>
+      <a href="login.html" class="inner-nav-link is-active">Account</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="inner-main">
+    <section class="auth-shell" aria-labelledby="register-title">
+      <p class="section-eyebrow" style="font-size:13px;">Member Registration</p>
+      <h1 id="register-title" style="font-family:var(--font-display);font-size:32px;margin:8px 0 8px;">Join MAREN</h1>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 24px;">Create your profile to save sizes S–XXL and track orders across devices.</p>
+
+      <form id="register-form" novalidate style="display:flex;flex-direction:column;gap:16px;">
+        <div class="form-field">
+          <label for="reg-name" class="form-label">Full Name</label>
+          <input id="reg-name" name="name" type="text" class="form-input" placeholder="Tarek Adel…" autocomplete="name">
+          <span id="reg-name-error" class="form-error"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-email" class="form-label">Email Address</label>
+          <input id="reg-email" name="email" type="email" class="form-input" placeholder="tarek@example.com…" autocomplete="email" spellcheck="false">
+          <span id="reg-email-error" class="form-error"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-line" class="form-label">Primary Menswear Line</label>
+          <select id="reg-line" name="preferredLine" class="form-select">
+            <option value="Streetwear">Streetwear (Boxy Fleece &amp; Utility)</option>
+            <option value="Sportswear">Sportswear (Tech Knit &amp; Running)</option>
+            <option value="Casual">Casual (Overshirts &amp; Merino)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-password" class="form-label">Password (min 6 characters)</label>
+          <div class="password-wrap">
+            <input id="reg-password" name="password" type="password" class="form-input" placeholder="Create a password…" autocomplete="new-password" style="padding-right:64px;">
+            <button type="button" class="password-toggle" data-toggle-password="reg-password" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+          <span id="reg-password-error" class="form-error"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-confirm" class="form-label">Confirm Password</label>
+          <div class="password-wrap">
+            <input id="reg-confirm" name="confirmPassword" type="password" class="form-input" placeholder="Repeat password…" autocomplete="new-password" style="padding-right:64px;">
+            <button type="button" class="password-toggle" data-toggle-password="reg-confirm" aria-pressed="false" aria-label="Show confirm password">Show</button>
+          </div>
+          <span id="reg-confirm-error" class="form-error"></span>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">Create Account</button>
+      </form>
+
+      <p style="font-size:13px;color:var(--text-muted);margin:20px 0 0;text-align:center;">
+        Already registered? <a href="login.html" style="color:var(--accent-gold);font-weight:600;text-decoration:underline;">Sign in here</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="inner-footer">
+    <div class="inner-footer__top">
+      <div>
+        <a href="index.html" class="brand-logo" style="font-size:34px;color:var(--footer-text);" translate="no">MAREN</a>
+        <p style="font-size:13px;line-height:1.6;margin:12px 0 0;color:#5a5d65;">Men's Streetwear, Sportswear &amp; Casual essentials engineered in Alexandria, Egypt.</p>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Collections</h3>
+        <a href="shop.html?category=Sweatshirts">Sweatshirts</a>
+        <a href="shop.html?category=Jackets">Jackets</a>
+        <a href="shop.html?category=Sneakers">Sneakers</a>
+        <a href="shop.html?category=Sportswear">Sportswear</a>
+        <a href="shop.html?category=Jeans">Jeans</a>
+        <a href="shop.html?category=Sweatpants">Sweatpants</a>
+        <a href="shop.html?category=T-Shirts">T-Shirts</a>
+        <a href="shop.html?category=Caps">Caps</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Store</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Craft</a>
+        <a href="cart.html">Shopping Bag</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Account</h3>
+        <a href="login.html">Sign In</a>
+        <a href="register.html">Create Account</a>
+        <a href="about.html#contact-form">Contact Stylist</a>
+      </div>
+      <div class="inner-footer__col">
+        <h3 class="inner-footer__heading">Atelier</h3>
+        <span>+20 3 570 5577</span>
+        <span>Egypt, Alexandria</span>
+        <span>hello@marenwear.com</span>
+      </div>
+    </div>
+    <div class="inner-footer__bottom">
+      <div class="inner-footer__bottom-inner" style="width:100%;">
+        <p style="margin:0;font-size:14px;">&copy; 2026 Maren Apparel House. All Rights Reserved.</p>
+        <div style="display:flex;gap:16px;font-size:13px;">
+          <a href="shop.html">Catalog</a>
+          <a href="about.html">Craftsmanship</a>
+          <a href="cart.html">Bag</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

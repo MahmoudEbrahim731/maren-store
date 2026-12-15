@@ -1,5 +1,5 @@
 /**
- * shop.js — Sectioned 8-category catalog view (8 products per section), live search,
+ * shop.js — Dynamic 8-category catalog view powered by /api/products (fetch()),
  * Plain/Graphic style filters, size/color/price/sort/wishlist filtering, and per-card swatches.
  */
 (function (global) {
@@ -7,13 +7,9 @@
 
   function init() {
     var root = document.getElementById('shop-product-grid');
-    if (!root || !global.MAREN_DATA) return;
+    if (!root || !global.MarenApi || !global.MarenStore) return;
 
-    var products = global.MAREN_DATA.products;
-    var categories = global.MAREN_DATA.categories || [
-      'Sweatshirts', 'Jackets', 'Sneakers', 'Sportswear',
-      'Jeans', 'Sweatpants', 'T-Shirts', 'Caps'
-    ];
+    var categories = global.MarenStore.getCategories();
     var searchEl = document.getElementById('shop-search');
     var sortEl = document.getElementById('shop-sort');
     var priceEl = document.getElementById('shop-price');
@@ -37,6 +33,10 @@
       wishlistOnly: false
     };
 
+    var latestProducts = [];
+    var fetchSeq = 0;
+    var searchTimer = null;
+
     try {
       var params = new URLSearchParams(global.location.search);
       if (params.get('category')) state.category = params.get('category');
@@ -48,7 +48,10 @@
     if (searchEl) searchEl.value = state.query;
 
     function getVariants(p) {
-      return p.colorVariants || p.colors || [];
+      var list = p.colors || p.colorVariants || p.variants || [];
+      if (list.length) return list;
+      var fallbackImg = (Array.isArray(p.images) && p.images[0]) || 'assets/images/hero-banner.jpg';
+      return [{ name: 'Obsidian', hex: '#1C1E22', image: fallbackImg }];
     }
 
     function syncControls() {
@@ -79,8 +82,9 @@
     }
 
     function createCard(p, wishlist) {
+      var pid = p._id;
       var variants = getVariants(p);
-      var isSaved = wishlist.indexOf(p.id) !== -1;
+      var isSaved = wishlist.indexOf(pid) !== -1;
       var initialColor = variants[0];
       if (state.color !== 'All') {
         var matched = variants.find(function (c) { return c.name === state.color; });
@@ -104,55 +108,38 @@
         );
       }).join('');
 
+      var sizesText = Array.isArray(p.sizes) ? p.sizes.join(' · ') : '';
+
       card.innerHTML =
         '<div class="product-card__media">' +
-          '<a href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+          '<a href="product.html?id=' + encodeURIComponent(pid) + '">' +
             '<img class="product-card__img" src="' + initialColor.image + '" alt="' + p.name + ' — ' + initialColor.name + '" width="600" height="750">' +
           '</a>' +
-          '<span class="product-card__badge">' + p.badge + '</span>' +
-          '<button type="button" class="product-card__wish' + (isSaved ? ' is-saved' : '') + '" data-wish-id="' + p.id + '" aria-label="Save ' + p.name + ' to wishlist" aria-pressed="' + (isSaved ? 'true' : 'false') + '">&#9829;</button>' +
+          '<span class="product-card__badge">' + (p.badge || p.styleType) + '</span>' +
+          '<button type="button" class="product-card__wish' + (isSaved ? ' is-saved' : '') + '" data-wish-id="' + pid + '" aria-label="Save ' + p.name + ' to wishlist" aria-pressed="' + (isSaved ? 'true' : 'false') + '">&#9829;</button>' +
         '</div>' +
         '<div class="product-card__body">' +
-          '<div class="product-card__meta"><span>' + p.category + '</span><span class="tabular-nums">' + p.sizes.join(' · ') + '</span></div>' +
-          '<h3 class="product-card__title"><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + p.name + '</a></h3>' +
-          '<p class="product-card__fabric">' + p.fabric + '</p>' +
+          '<div class="product-card__meta"><span>' + p.category + '</span><span class="tabular-nums">' + sizesText + '</span></div>' +
+          '<h3 class="product-card__title"><a href="product.html?id=' + encodeURIComponent(pid) + '">' + p.name + '</a></h3>' +
+          '<p class="product-card__fabric">' + (p.fabric || '') + '</p>' +
           '<div class="product-card__swatches" role="group" aria-label="Colorways for ' + p.name + '">' + swatchHtml + '</div>' +
           '<div class="product-card__footer">' +
             '<span class="product-card__price tabular-nums">' + global.MarenStore.formatMoney(p.price) + '</span>' +
-            '<button type="button" class="btn-outline-sm" data-quick-add="' + p.id + '">Quick Add</button>' +
+            '<button type="button" class="btn-outline-sm" data-quick-add="' + pid + '">Quick Add</button>' +
           '</div>' +
         '</div>';
 
       return card;
     }
 
-    function render() {
+    function drawProducts(items) {
       var wishlist = global.MarenStore.getWishlist();
-      var q = state.query.trim().toLowerCase();
+      var filtered = items.slice();
 
-      var filtered = products.filter(function (p) {
-        var variants = getVariants(p);
-        if (state.category !== 'All' && p.category !== state.category) return false;
-        if (state.styleType !== 'All' && p.styleType !== state.styleType) return false;
-        if (state.size !== 'All' && p.sizes.indexOf(state.size) === -1) return false;
-        if (state.color !== 'All') {
-          var hasColor = variants.some(function (c) { return c.name === state.color; });
-          if (!hasColor) return false;
-        }
-        if (p.price > state.maxPrice) return false;
-        if (state.wishlistOnly && wishlist.indexOf(p.id) === -1) return false;
-        if (q) {
-          var hay = (p.name + ' ' + p.category + ' ' + p.styleType + ' ' + p.badge + ' ' + p.fabric + ' ' + p.description).toLowerCase();
-          if (hay.indexOf(q) === -1) return false;
-        }
-        return true;
-      });
-
-      if (state.sort === 'price-asc') {
-        filtered.sort(function (a, b) { return a.price - b.price; });
-      } else if (state.sort === 'price-desc') {
-        filtered.sort(function (a, b) { return b.price - a.price; });
-      } else if (state.sort === 'name-asc') {
+      if (state.wishlistOnly) {
+        filtered = filtered.filter(function (p) { return wishlist.indexOf(p._id) !== -1; });
+      }
+      if (state.sort === 'name-asc') {
         filtered.sort(function (a, b) { return a.name.localeCompare(b.name); });
       }
 
@@ -175,7 +162,6 @@
         return;
       }
 
-      // Render grouped cleanly by each of the 8 menswear sections
       var activeCats = state.category === 'All' ? categories : [state.category];
       activeCats.forEach(function (catName) {
         var sectionItems = filtered.filter(function (p) { return p.category === catName; });
@@ -209,6 +195,41 @@
       });
     }
 
+    async function fetchAndRender() {
+      var seq = ++fetchSeq;
+      if (countEl) countEl.textContent = 'Loading…';
+      if (!latestProducts.length) {
+        root.innerHTML = '<div class="empty-state"><p style="color:var(--text-muted);margin:0;">Loading MAREN collection from database…</p></div>';
+      }
+
+      try {
+        var apiSort = state.sort === 'name-asc' ? 'featured' : state.sort;
+        var items = await global.MarenApi.getProducts({
+          category: state.category,
+          style: state.styleType,
+          q: state.query,
+          size: state.size,
+          color: state.color,
+          maxPrice: state.maxPrice,
+          sort: apiSort
+        });
+        if (seq !== fetchSeq) return;
+        latestProducts = items;
+        drawProducts(latestProducts);
+      } catch (err) {
+        if (seq !== fetchSeq) return;
+        if (countEl) countEl.textContent = '0 pieces shown';
+        root.innerHTML =
+          '<div class="empty-state">' +
+            '<p style="font-size:18px;font-weight:700;margin:0 0 8px;">Could not load products</p>' +
+            '<p style="color:var(--text-muted);margin:0 0 20px;">' + err.message + '</p>' +
+            '<button type="button" class="btn-primary" id="shop-retry-btn">Retry</button>' +
+          '</div>';
+        var retry = document.getElementById('shop-retry-btn');
+        if (retry) retry.addEventListener('click', fetchAndRender);
+      }
+    }
+
     function resetAll() {
       state.query = '';
       state.category = 'All';
@@ -220,60 +241,61 @@
       state.wishlistOnly = false;
       if (searchEl) searchEl.value = '';
       syncControls();
-      render();
+      fetchAndRender();
     }
 
     if (searchEl) {
       searchEl.addEventListener('input', function () {
         state.query = searchEl.value;
-        render();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(fetchAndRender, 180);
       });
     }
     if (sortEl) {
       sortEl.addEventListener('change', function () {
         state.sort = sortEl.value;
-        render();
+        fetchAndRender();
       });
     }
     if (priceEl) {
       priceEl.addEventListener('input', function () {
         state.maxPrice = Number(priceEl.value);
         if (priceOut) priceOut.textContent = global.MarenStore.formatMoney(state.maxPrice);
-        render();
+        fetchAndRender();
       });
     }
     if (wishOnlyEl) {
       wishOnlyEl.addEventListener('change', function () {
         state.wishlistOnly = wishOnlyEl.checked;
-        render();
+        drawProducts(latestProducts);
       });
     }
     catBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         state.category = b.getAttribute('data-filter-cat');
         syncControls();
-        render();
+        fetchAndRender();
       });
     });
     styleBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         state.styleType = b.getAttribute('data-filter-style');
         syncControls();
-        render();
+        fetchAndRender();
       });
     });
     sizeBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         state.size = b.getAttribute('data-filter-size');
         syncControls();
-        render();
+        fetchAndRender();
       });
     });
     colorBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         state.color = b.getAttribute('data-filter-color');
         syncControls();
-        render();
+        fetchAndRender();
       });
     });
     if (resetBtn) {
@@ -311,27 +333,29 @@
         wishBtn.classList.toggle('is-saved', saved);
         wishBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
         global.MarenStore.notify(saved ? 'Saved to your wishlist.' : 'Removed from wishlist.');
-        if (state.wishlistOnly) render();
+        if (state.wishlistOnly) drawProducts(latestProducts);
         return;
       }
 
       var addBtn = event.target.closest('[data-quick-add]');
       if (addBtn) {
         var id = addBtn.getAttribute('data-quick-add');
-        var prod = products.find(function (item) { return item.id === id; });
+        var prod = latestProducts.find(function (item) { return item._id === id; });
         var cardEl = addBtn.closest('.product-card');
         if (prod) {
           var variants = getVariants(prod);
-          var defaultSize = state.size !== 'All' && prod.sizes.indexOf(state.size) !== -1 ? state.size : (prod.sizes[1] || prod.sizes[0]);
+          var defaultSize = state.size !== 'All' && prod.sizes.indexOf(state.size) !== -1
+            ? state.size
+            : (prod.sizes.indexOf('42') !== -1 ? '42' : (prod.sizes.indexOf('L') !== -1 ? 'L' : prod.sizes[0]));
           var chosenColor = (cardEl && cardEl.getAttribute('data-selected-color')) || variants[0].name;
-          global.MarenStore.addToCart(prod.id, defaultSize, chosenColor, 1);
+          global.MarenStore.addToCart(prod._id, defaultSize, chosenColor, 1);
           global.MarenStore.notify('Added ' + prod.name + ' (' + chosenColor + ', ' + defaultSize + ') to bag.');
         }
       }
     });
 
     syncControls();
-    render();
+    fetchAndRender();
   }
 
   global.MarenShop = { init: init };

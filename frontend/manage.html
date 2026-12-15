@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog Management — MAREN Men's Apparel</title>
+  <meta name="description" content="Manage MAREN men's apparel inventory: create, edit, remove products, and review persisted MongoDB orders.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23ffa600'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var param = params.get('theme');
+      var saved = null;
+      try { saved = window.localStorage.getItem('maren_theme'); } catch (e) {}
+      var theme = (param === 'light' || param === 'dark') ? param : ((saved === 'light' || saved === 'dark') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="inner-header">
+    <div class="inner-header__bar">
+      <a href="index.html" class="brand-logo inner-header__logo" translate="no">MAREN</a>
+      <nav class="inner-header__nav" aria-label="Main Navigation">
+        <a href="index.html" class="inner-nav-link">Home</a>
+        <a href="shop.html" class="inner-nav-link">Shop</a>
+        <a href="manage.html" class="inner-nav-link is-active">Manage</a>
+        <a href="about.html" class="inner-nav-link">About</a>
+        <a href="login.html" class="inner-nav-link" data-account-label>Account</a>
+      </nav>
+      <div class="inner-header__actions">
+        <button type="button" class="btn-outline-sm" data-theme-toggle aria-label="Toggle theme">
+          <span data-theme-label>Light</span>
+        </button>
+        <a href="cart.html" class="btn-outline-sm" aria-label="Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-pill-count tabular-nums" data-cart-count>0</span>
+        </a>
+        <button type="button" class="inner-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="inner-mobile-nav" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+    <nav id="inner-mobile-nav" class="inner-mobile-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="inner-nav-link">Home</a>
+      <a href="shop.html" class="inner-nav-link">Shop</a>
+      <a href="manage.html" class="inner-nav-link is-active">Manage</a>
+      <a href="about.html" class="inner-nav-link">About</a>
+      <a href="cart.html" class="inner-nav-link">Shopping Bag</a>
+      <a href="login.html" class="inner-nav-link">Account</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="inner-main">
+    <div class="page-intro">
+      <div>
+        <p class="section-eyebrow">Atelier Operations</p>
+        <h1 class="page-intro__title">Product Inventory Manager</h1>
+      </div>
+      <p class="page-intro__sub">Create, update, or remove live MongoDB garments and footwear across all 8 MAREN collection lines, and inspect customer orders.</p>
+    </div>
+
+    <div class="manage-layout">
+      <form id="manage-product-form" class="summary-card manage-form-card" novalidate aria-labelledby="manage-form-heading">
+        <div class="manage-form-card__header">
+          <h2 id="manage-form-heading" style="font-family:var(--font-display);font-size:24px;margin:0;">Add New Product</h2>
+          <div id="manage-form-error" class="form-error" role="alert" style="display:none;padding:10px 12px;border:1px solid var(--status-error);background:rgba(217,83,79,0.08);"></div>
+        </div>
+
+        <div class="manage-form-card__body">
+          <div class="form-field">
+            <label for="mg-name" class="form-label">Product Name *</label>
+            <input id="mg-name" type="text" class="form-input" placeholder="MAREN Boxy Heavyweight Hoodie" required>
+          </div>
+
+          <div class="manage-row-2">
+            <div class="form-field">
+              <label for="mg-sku" class="form-label">SKU (auto if blank)</label>
+              <input id="mg-sku" type="text" class="form-input" placeholder="MRN-SW-99">
+            </div>
+            <div class="form-field">
+              <label for="mg-category" class="form-label">Category *</label>
+              <select id="mg-category" class="form-select">
+                <option value="Sweatshirts">Sweatshirts</option>
+                <option value="Jackets">Jackets</option>
+                <option value="Sneakers">Sneakers</option>
+                <option value="Sportswear">Sportswear</option>
+                <option value="Jeans">Jeans</option>
+                <option value="Sweatpants">Sweatpants</option>
+                <option value="T-Shirts">T-Shirts</option>
+                <option value="Caps">Caps</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="manage-row-3">
+            <div class="form-field">
+              <label for="mg-style" class="form-label">Style Finish</label>
+              <select id="mg-style" class="form-select">
+                <option value="plain">Plain / Solid</option>
+                <option value="printed">Graphic Print</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="mg-price" class="form-label">Price (USD) *</label>
+              <input id="mg-price" type="number" min="1" step="1" class="form-input" placeholder="120" required>
+            </div>
+            <div class="form-field">
+              <label for="mg-stock" class="form-label">Stock *</label>
+              <input id="mg-stock" type="number" min="0" step="1" class="form-input" value="25" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="mg-sizes" class="form-label">Sizes (comma-separated) *</label>
+            <input id="mg-sizes" type="text" class="form-input" value="S, M, L, XL, XXL" required>
+          </div>
+
+          <div class="manage-row-2">
+            <div class="form-field">
+              <label for="mg-color-name" class="form-label">Primary Color</label>
+              <input id="mg-color-name" type="text" class="form-input" value="Obsidian">
+            </div>
+            <div class="form-field">
+              <label for="mg-color-hex" class="form-label">Swatch Hex</label>
+              <div class="manage-color-wrap">
+                <input id="mg-color-picker" type="color" class="manage-color-picker" value="#1C1E22" aria-label="Pick swatch color">
+                <input id="mg-color-hex" type="text" class="form-input" value="#1C1E22" spellcheck="false">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="mg-image" class="form-label">Primary Image Path or URL *</label>
+            <input id="mg-image" type="text" class="form-input" value="assets/images/products/sweatshirts/mrn-sw-01-c1.jpg" required>
+            <div id="mg-image-preview-wrap" class="manage-img-preview">
+              <img id="mg-image-preview" class="manage-img-preview__thumb" src="assets/images/products/sweatshirts/mrn-sw-01-c1.jpg" alt="Live product image preview" width="52" height="66">
+              <div class="manage-img-preview__meta">
+                <strong style="display:block;color:var(--text-strong);">Live Image Preview</strong>
+                <span id="mg-image-preview-status">Showing entered garment image</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="manage-row-2">
+            <div class="form-field">
+              <label for="mg-fabric" class="form-label">Fabric</label>
+              <input id="mg-fabric" type="text" class="form-input" value="450gsm Heavyweight Loopback Cotton">
+            </div>
+            <div class="form-field">
+              <label for="mg-fit" class="form-label">Fit Block</label>
+              <input id="mg-fit" type="text" class="form-input" value="Relaxed drop-shoulder boxy cut">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="mg-description" class="form-label">Description *</label>
+            <textarea id="mg-description" class="form-textarea" rows="3" placeholder="Crafted in heavyweight loopback cotton..." required></textarea>
+          </div>
+
+          <label for="mg-featured" style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;cursor:pointer;">
+            <input id="mg-featured" type="checkbox" style="width:16px;height:16px;accent-color:var(--accent-gold);">
+            <span>Feature on Landing Showcase</span>
+          </label>
+        </div>
+
+        <div class="manage-form-card__footer">
+          <button id="manage-submit-btn" type="submit" class="btn-primary" style="flex:1;">Add Product</button>
+          <button id="manage-cancel-btn" type="button" class="btn-secondary">Reset</button>
+        </div>
+      </form>
+
+      <section aria-label="Catalog and Orders Explorer" style="min-width:0;">
+        <div class="manage-tabs" role="tablist" aria-label="Management views">
+          <button id="tab-products-btn" type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-manage-tab="products">Products</button>
+          <button id="tab-orders-btn" type="button" class="filter-chip" role="tab" aria-selected="false" data-manage-tab="orders">Orders</button>
+        </div>
+
+        <div id="manage-products-panel">
+          <div class="manage-toolbar">
+            <div>
+              <h2 id="manage-list-heading" style="font-family:var(--font-display);font-size:24px;margin:0;">Live Catalog</h2>
+              <span id="manage-count" class="tabular-nums" style="font-size:13px;color:var(--text-muted);">Loading…</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end;">
+              <label for="manage-search" class="sr-only">Filter inventory</label>
+              <input id="manage-search" type="search" class="form-input" placeholder="Search by name or SKU…" style="max-width:240px;">
+              <label for="manage-filter-category" class="sr-only">Filter by category</label>
+              <select id="manage-filter-category" class="form-select" style="width:auto;min-width:155px;">
+                <option value="All">All Categories</option>
+                <option value="Sweatshirts">Sweatshirts</option>
+                <option value="Jackets">Jackets</option>
+                <option value="Sneakers">Sneakers</option>
+                <option value="Sportswear">Sportswear</option>
+                <option value="Jeans">Jeans</option>
+                <option value="Sweatpants">Sweatpants</option>
+                <option value="T-Shirts">T-Shirts</option>
+                <option value="Caps">Caps</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="manage-table-wrap">
+            <table class="manage-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="manage-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="manage-orders-panel" style="display:none;">
+          <div class="manage-toolbar">
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:24px;margin:0;">Persisted Customer Orders</h2>
+              <span id="manage-orders-count" class="tabular-nums" style="font-size:13px;color:var(--text-muted);">Loading…</span>
+            </div>
+            <button id="manage-orders-refresh" type="button" class="btn-outline-sm">Refresh Orders</button>
+          </div>
+
+          <div class="manage-table-wrap">
+            <table class="manage-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Email</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="manage-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="delete-confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-title">
+    <div class="modal-panel" style="max-width:440px;">
+      <h2 id="delete-confirm-title" style="font-family:var(--font-display);font-size:24px;margin:0 0 10px;">Delete Product</h2>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 22px;">
+        Are you sure you want to permanently remove <strong id="delete-confirm-name" style="color:var(--text-strong);"></strong> from MongoDB?
+      </p>
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button id="delete-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+        <button id="delete-confirm-btn" type="button" class="btn-primary">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="inner-footer">
+    <div class="inner-footer__top">
+      <div>
+        <a href="index.html" class="brand-logo" style="font-size:34px;color:var(--footer-text);" translate="no">MAREN</a>
+        <p style="font-size:13px;line-height:1.6;margin:12px 0 0;color:#5a5d65;">Men's Streetwear, Sportswear &amp; Casual essentials engineered in Alexandria, Egypt.</p>
+      </div>
+      <div class="inner-footer__cols">
+        <div>
+          <h3 class="inner-footer__col-title">Shop</h3>
+          <a href="shop.html?category=Sweatshirts" class="inner-footer__link">Sweatshirts</a>
+          <a href="shop.html?category=Jackets" class="inner-footer__link">Jackets</a>
+          <a href="shop.html?category=Sneakers" class="inner-footer__link">Sneakers</a>
+          <a href="shop.html?category=Sportswear" class="inner-footer__link">Sportswear</a>
+          <a href="shop.html?category=Jeans" class="inner-footer__link">Jeans</a>
+          <a href="shop.html?category=Sweatpants" class="inner-footer__link">Sweatpants</a>
+          <a href="shop.html?category=T-Shirts" class="inner-footer__link">T-Shirts</a>
+          <a href="shop.html?category=Caps" class="inner-footer__link">Caps</a>
+        </div>
+        <div>
+          <h3 class="inner-footer__col-title">Atelier</h3>
+          <a href="about.html" class="inner-footer__link">About MAREN</a>
+          <a href="manage.html" class="inner-footer__link">Manage Inventory</a>
+          <a href="cart.html" class="inner-footer__link">Shopping Bag</a>
+          <a href="checkout.html" class="inner-footer__link">Checkout</a>
+        </div>
+        <div>
+          <h3 class="inner-footer__col-title">Client Care</h3>
+          <a href="login.html" class="inner-footer__link">Member Sign In</a>
+          <a href="register.html" class="inner-footer__link">Create Account</a>
+          <a href="about.html#contact-form" class="inner-footer__link">Book Styling</a>
+        </div>
+      </div>
+    </div>
+    <div class="inner-footer__bottom">
+      <p style="margin:0;font-size:14px;">&copy; 2026 Maren Apparel House. All Rights Reserved.</p>
+      <div style="display:flex;gap:16px;font-size:13px;">
+        <span>42 Corniche Rd, Alexandria</span>
+        <span>+20 3 555 0148</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/manage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

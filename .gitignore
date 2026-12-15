@@ -26,5 +26,10 @@ $RECYCLE.BIN/
 *.rar
 *.zip
 
+# Node / Express backend
+node_modules/
+backend/node_modules/
+npm-debug.log*
+
 # Local agent tooling
 .agent/

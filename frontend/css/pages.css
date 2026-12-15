@@ -1616,3 +1616,223 @@
     grid-template-columns: 76px minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   Inventory Management Page (manage.html)
+   ========================================================================== */
+.manage-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 450px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.manage-form-card {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+}
+
+.manage-form-card__header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.manage-form-card__body {
+  padding: 18px 24px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.manage-form-card__body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.manage-form-card__body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.manage-form-card__body::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.manage-form-card__body::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+.manage-form-card__footer {
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--surface-1);
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.manage-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.manage-row-3 {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 0.85fr;
+  gap: 12px;
+}
+
+.manage-color-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.manage-color-picker {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-1);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.manage-img-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-hairline);
+}
+
+.manage-img-preview__thumb {
+  width: 52px;
+  height: 66px;
+  object-fit: cover;
+  object-position: center 6%;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.manage-img-preview.is-empty .manage-img-preview__thumb {
+  opacity: 0.25;
+}
+
+.manage-img-preview__meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.manage-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.manage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.manage-table-wrap {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  overflow-x: auto;
+}
+
+.manage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.manage-table th,
+.manage-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.manage-table th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  background-color: var(--surface-2);
+}
+
+.manage-thumb {
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  object-position: center 6%;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-hairline);
+}
+
+.manage-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.manage-btn-danger {
+  border-color: var(--status-error);
+  color: var(--status-error);
+}
+
+.manage-btn-danger:hover {
+  background-color: var(--status-error);
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .manage-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .manage-form-card {
+    position: static;
+    max-height: none;
+  }
+
+  .manage-form-card__body {
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 560px) {
+  .manage-row-2,
+  .manage-row-3 {
+    grid-template-columns: 1fr;
+  }
+}

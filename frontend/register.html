@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Member Sign In — MAREN Men's Apparel</title>
-  <meta name="description" content="Sign in to your MAREN menswear account to view order history and saved preferences.">
+  <title>Create Account — MAREN Men's Apparel</title>
+  <meta name="description" content="Create a MAREN member profile for early Streetwear drops, Sportswear packs, and saved sizing.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23ffa600'%3EM%3C/text%3E%3C/svg%3E">
   <script>
     (function () {
@@ -29,6 +29,7 @@
       <nav class="inner-header__nav" aria-label="Main Navigation">
         <a href="index.html" class="inner-nav-link">Home</a>
         <a href="shop.html" class="inner-nav-link">Shop</a>
+        <a href="manage.html" class="inner-nav-link">Manage</a>
         <a href="about.html" class="inner-nav-link">About</a>
         <a href="login.html" class="inner-nav-link is-active" data-account-label>Account</a>
       </nav>
@@ -46,6 +47,7 @@
     <nav id="inner-mobile-nav" class="inner-mobile-nav" aria-label="Mobile Navigation">
       <a href="index.html" class="inner-nav-link">Home</a>
       <a href="shop.html" class="inner-nav-link">Shop</a>
+        <a href="manage.html" class="inner-nav-link">Manage</a>
       <a href="about.html" class="inner-nav-link">About</a>
       <a href="cart.html" class="inner-nav-link">Shopping Bag</a>
       <a href="login.html" class="inner-nav-link is-active">Account</a>
@@ -53,50 +55,57 @@
   </header>
 
   <main id="main-content" class="inner-main">
-    <section id="login-form-card" class="auth-shell" aria-labelledby="login-title">
-      <p class="section-eyebrow" style="font-size:13px;">Customer Portal</p>
-      <h1 id="login-title" style="font-family:var(--font-display);font-size:32px;margin:8px 0 8px;">Sign In to MAREN</h1>
-      <p style="font-size:14px;color:var(--text-muted);margin:0 0 24px;">Access your menswear orders, fit notes, and saved wishlist items.</p>
+    <section class="auth-shell" aria-labelledby="register-title">
+      <p class="section-eyebrow" style="font-size:13px;">Member Registration</p>
+      <h1 id="register-title" style="font-family:var(--font-display);font-size:32px;margin:8px 0 8px;">Join MAREN</h1>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 24px;">Create your profile to save sizes S–XXL and track orders across devices.</p>
 
-      <form id="login-form" novalidate style="display:flex;flex-direction:column;gap:16px;">
+      <form id="register-form" novalidate style="display:flex;flex-direction:column;gap:16px;">
         <div class="form-field">
-          <label for="login-email" class="form-label">Email Address</label>
-          <input id="login-email" name="email" type="email" class="form-input" placeholder="member@marenwear.com…" autocomplete="email" spellcheck="false">
-          <span id="login-email-error" class="form-error"></span>
+          <label for="reg-name" class="form-label">Full Name</label>
+          <input id="reg-name" name="name" type="text" class="form-input" placeholder="Tarek Adel…" autocomplete="name">
+          <span id="reg-name-error" class="form-error"></span>
         </div>
 
         <div class="form-field">
-          <label for="login-password" class="form-label">Password</label>
+          <label for="reg-email" class="form-label">Email Address</label>
+          <input id="reg-email" name="email" type="email" class="form-input" placeholder="tarek@example.com…" autocomplete="email" spellcheck="false">
+          <span id="reg-email-error" class="form-error"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-line" class="form-label">Primary Menswear Line</label>
+          <select id="reg-line" name="preferredLine" class="form-select">
+            <option value="Streetwear">Streetwear (Boxy Fleece &amp; Utility)</option>
+            <option value="Sportswear">Sportswear (Tech Knit &amp; Running)</option>
+            <option value="Casual">Casual (Overshirts &amp; Merino)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-password" class="form-label">Password (min 6 characters)</label>
           <div class="password-wrap">
-            <input id="login-password" name="password" type="password" class="form-input" placeholder="Enter your password…" autocomplete="current-password" style="padding-right:64px;">
-            <button type="button" class="password-toggle" data-toggle-password="login-password" aria-pressed="false" aria-label="Show password">Show</button>
+            <input id="reg-password" name="password" type="password" class="form-input" placeholder="Create a password…" autocomplete="new-password" style="padding-right:64px;">
+            <button type="button" class="password-toggle" data-toggle-password="reg-password" aria-pressed="false" aria-label="Show password">Show</button>
           </div>
-          <span id="login-password-error" class="form-error"></span>
+          <span id="reg-password-error" class="form-error"></span>
         </div>
 
-        <button type="submit" class="btn-primary" style="width:100%;">Sign In</button>
+        <div class="form-field">
+          <label for="reg-confirm" class="form-label">Confirm Password</label>
+          <div class="password-wrap">
+            <input id="reg-confirm" name="confirmPassword" type="password" class="form-input" placeholder="Repeat password…" autocomplete="new-password" style="padding-right:64px;">
+            <button type="button" class="password-toggle" data-toggle-password="reg-confirm" aria-pressed="false" aria-label="Show confirm password">Show</button>
+          </div>
+          <span id="reg-confirm-error" class="form-error"></span>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">Create Account</button>
       </form>
 
       <p style="font-size:13px;color:var(--text-muted);margin:20px 0 0;text-align:center;">
-        New to MAREN? <a href="register.html" style="color:var(--accent-gold);font-weight:600;text-decoration:underline;">Create an account</a>
+        Already registered? <a href="login.html" style="color:var(--accent-gold);font-weight:600;text-decoration:underline;">Sign in here</a>
       </p>
-    </section>
-
-    <section id="member-session-card" class="auth-shell" style="display:none;max-width:620px;" aria-labelledby="member-title">
-      <p class="section-eyebrow" style="font-size:13px;">Active Member Session</p>
-      <h2 id="member-title" style="font-family:var(--font-display);font-size:32px;margin:8px 0 16px;">Welcome, <span id="session-user-name"></span></h2>
-      <div style="padding:16px;background:var(--surface-2);border:1px solid var(--border-hairline);font-size:14px;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
-        <div><strong>Email:</strong> <span id="session-user-email"></span></div>
-        <div><strong>Preferred Line:</strong> <span id="session-user-line"></span></div>
-      </div>
-
-      <h2 style="font-family:var(--font-display);font-size:22px;margin:0 0 10px;">Recent Orders</h2>
-      <ul id="session-orders-list" style="list-style:none;padding:0;margin:0 0 24px;"></ul>
-
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="shop.html" class="btn-primary">Shop Men's Collection</a>
-        <button id="logout-btn" type="button" class="btn-secondary">Sign Out</button>
-      </div>
     </section>
   </main>
 
@@ -150,7 +159,7 @@
   </footer>
 
   <script src="js/theme.js"></script>
-  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/store.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/auth.js"></script>

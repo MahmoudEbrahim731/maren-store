@@ -29,6 +29,7 @@
       <nav class="inner-header__nav" aria-label="Main Navigation">
         <a href="index.html" class="inner-nav-link">Home</a>
         <a href="shop.html" class="inner-nav-link">Shop</a>
+        <a href="manage.html" class="inner-nav-link">Manage</a>
         <a href="about.html" class="inner-nav-link">About</a>
         <a href="login.html" class="inner-nav-link" data-account-label>Account</a>
       </nav>
@@ -46,6 +47,7 @@
     <nav id="inner-mobile-nav" class="inner-mobile-nav" aria-label="Mobile Navigation">
       <a href="index.html" class="inner-nav-link">Home</a>
       <a href="shop.html" class="inner-nav-link">Shop</a>
+        <a href="manage.html" class="inner-nav-link">Manage</a>
       <a href="about.html" class="inner-nav-link">About</a>
       <a href="cart.html" class="inner-nav-link">Shopping Bag</a>
       <a href="login.html" class="inner-nav-link">Account</a>
@@ -137,6 +139,7 @@
               <span id="co-cvc-error" class="form-error"></span>
             </div>
           </div>
+          <div id="checkout-api-error" class="form-error" role="alert" style="display:none;padding:10px 12px;border:1px solid var(--status-error);background:rgba(217,83,79,0.08);"></div>
           <button type="submit" class="btn-primary" style="width:100%;margin-top:6px;">Place Order</button>
         </section>
       </form>
@@ -213,7 +216,7 @@
   </footer>
 
   <script src="js/theme.js"></script>
-  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/store.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/cart.js"></script>

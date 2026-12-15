@@ -19,6 +19,9 @@
       if (typeof global.MarenInteractions.initHeroScroll === 'function') {
         global.MarenInteractions.initHeroScroll();
       }
+      if (typeof global.MarenInteractions.initCollectionsShowcase === 'function') {
+        global.MarenInteractions.initCollectionsShowcase();
+      }
       global.MarenInteractions.initFaqAccordion();
       global.MarenInteractions.initTestimonialCarousel();
       global.MarenInteractions.initBoutiqueShowcase();
@@ -28,6 +31,9 @@
     }
     if (global.MarenProduct && typeof global.MarenProduct.init === 'function') {
       global.MarenProduct.init();
+    }
+    if (global.MarenManage && typeof global.MarenManage.init === 'function') {
+      global.MarenManage.init();
     }
     if (global.MarenCart && typeof global.MarenCart.init === 'function') {
       global.MarenCart.init();

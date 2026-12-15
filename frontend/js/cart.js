@@ -1,5 +1,5 @@
 /**
- * cart.js — Shopping Bag (cart.html) and Checkout + Order Confirmation (checkout.html).
+ * cart.js — Shopping Bag (cart.html) & MongoDB Checkout (checkout.html via POST /api/orders).
  */
 (function (global) {
   'use strict';
@@ -9,7 +9,7 @@
     var enriched = [];
 
     cart.forEach(function (entry, idx) {
-      var prod = products.find(function (p) { return p.id === entry.id; });
+      var prod = products.find(function (p) { return p._id === entry.id; });
       if (!prod) return;
       var lineTotal = prod.price * entry.qty;
       subtotal += lineTotal;
@@ -21,7 +21,7 @@
       });
     });
 
-    var promos = (global.MAREN_DATA && global.MAREN_DATA.promos) || {};
+    var promos = global.MarenStore.getPromos();
     var rate = promoCode && promos[promoCode.toUpperCase()] ? promos[promoCode.toUpperCase()] : 0;
     var discount = Math.round(subtotal * rate);
     var afterDiscount = Math.max(0, subtotal - discount);
@@ -45,11 +45,10 @@
     };
   }
 
-  function renderCartPage() {
+  async function renderCartPage() {
     var listEl = document.getElementById('cart-items-list');
-    if (!listEl || !global.MAREN_DATA) return;
+    if (!listEl || !global.MarenApi || !global.MarenStore) return;
 
-    var products = global.MAREN_DATA.products;
     var promoInput = document.getElementById('promo-code-input');
     var promoBtn = document.getElementById('promo-apply-btn');
     var promoMsg = document.getElementById('promo-status-msg');
@@ -62,6 +61,21 @@
 
     var activePromo = global.MarenStore.getPromoCode();
     if (promoInput && activePromo) promoInput.value = activePromo;
+
+    listEl.innerHTML = '<div class="empty-state"><p style="color:var(--text-muted);margin:0;">Loading shopping bag…</p></div>';
+
+    var products = [];
+    try {
+      products = await global.MarenApi.getProducts({});
+    } catch (err) {
+      listEl.innerHTML =
+        '<div class="empty-state">' +
+          '<h2 style="font-family:var(--font-display);font-size:24px;margin:0 0 8px;">Unable to load bag items</h2>' +
+          '<p style="color:var(--text-muted);margin:0 0 18px;">' + err.message + '</p>' +
+          '<a href="shop.html" class="btn-primary">Browse Catalog</a>' +
+        '</div>';
+      return;
+    }
 
     function draw() {
       var cart = global.MarenStore.getCart();
@@ -83,21 +97,21 @@
           var itemEl = document.createElement('article');
           itemEl.className = 'cart-item';
 
-          var variants = p.colorVariants || p.colors || [];
+          var variants = p.colors || p.colorVariants || p.variants || [];
           var colorMatch = variants.find(function (c) { return c.name === e.color; });
-          var itemImg = (colorMatch && colorMatch.image) ? colorMatch.image : p.images[0];
+          var itemImg = (colorMatch && colorMatch.image) ? colorMatch.image : (p.images[0] || 'assets/images/hero-banner.jpg');
 
           var sizeOpts = p.sizes.map(function (sz) {
             return '<option value="' + sz + '"' + (sz === e.size ? ' selected' : '') + '>' + sz + '</option>';
           }).join('');
 
           itemEl.innerHTML =
-            '<a href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+            '<a href="product.html?id=' + encodeURIComponent(p._id) + '">' +
               '<img class="cart-item__img" src="' + itemImg + '" alt="' + p.name + ' — ' + e.color + '" width="96" height="120">' +
             '</a>' +
             '<div style="display:flex;flex-direction:column;gap:8px;min-width:0;">' +
               '<span style="font-size:12px;color:var(--accent-gold);font-weight:600;">' + p.category + '</span>' +
-              '<h2 style="font-family:var(--font-display);font-size:20px;margin:0;"><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + p.name + '</a></h2>' +
+              '<h2 style="font-family:var(--font-display);font-size:20px;margin:0;"><a href="product.html?id=' + encodeURIComponent(p._id) + '">' + p.name + '</a></h2>' +
               '<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--text-muted);">' +
                 '<span>Color: <strong style="color:var(--text-strong);">' + e.color + '</strong></span>' +
                 '<div style="display:inline-flex;align-items:center;gap:6px;">' +
@@ -183,7 +197,7 @@
     if (promoBtn && promoInput) {
       promoBtn.addEventListener('click', function () {
         var code = promoInput.value.trim().toUpperCase();
-        var promos = (global.MAREN_DATA && global.MAREN_DATA.promos) || {};
+        var promos = global.MarenStore.getPromos();
         if (!code) {
           activePromo = '';
           global.MarenStore.setPromoCode('');
@@ -212,11 +226,10 @@
     draw();
   }
 
-  function renderCheckoutPage() {
+  async function renderCheckoutPage() {
     var form = document.getElementById('checkout-form');
-    if (!form || !global.MAREN_DATA) return;
+    if (!form || !global.MarenApi || !global.MarenStore) return;
 
-    var products = global.MAREN_DATA.products;
     var itemsWrap = document.getElementById('checkout-summary-items');
     var subEl = document.getElementById('checkout-subtotal');
     var discEl = document.getElementById('checkout-discount');
@@ -224,6 +237,8 @@
     var totalEl = document.getElementById('checkout-total');
     var confirmPanel = document.getElementById('order-confirmation');
     var layoutPanel = document.getElementById('checkout-layout');
+    var apiErrEl = document.getElementById('checkout-api-error');
+    var submitBtn = form.querySelector('button[type="submit"]');
     var shippingRadios = form.querySelectorAll('input[name="shippingMethod"]');
 
     var user = global.MarenStore.getUser();
@@ -232,6 +247,16 @@
       var emailInput = document.getElementById('co-email');
       if (nameInput && !nameInput.value && user.name) nameInput.value = user.name;
       if (emailInput && !emailInput.value && user.email) emailInput.value = user.email;
+    }
+
+    var products = [];
+    try {
+      products = await global.MarenApi.getProducts({});
+    } catch (err) {
+      if (itemsWrap) {
+        itemsWrap.innerHTML = '<p style="color:var(--status-error);font-size:13px;margin:0;">' + err.message + '</p>';
+      }
+      return;
     }
 
     function getShippingMethod() {
@@ -277,8 +302,13 @@
       return Boolean(msg);
     }
 
-    form.addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
+      if (apiErrEl) {
+        apiErrEl.textContent = '';
+        apiErrEl.style.display = 'none';
+      }
+
       var calc = drawSummary();
       if (!calc.items.length) {
         global.MarenStore.notify('Your bag is empty. Add an item before placing an order.', true);
@@ -311,38 +341,81 @@
         return;
       }
 
-      var orderId = 'MRN-' + Math.floor(100000 + Math.random() * 900000);
-      var order = {
-        id: orderId,
-        date: new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date()),
-        customer: document.getElementById('co-name').value.trim(),
+      var payload = {
+        customerName: document.getElementById('co-name').value.trim(),
         email: document.getElementById('co-email').value.trim(),
-        address: document.getElementById('co-address').value.trim() + ', ' + document.getElementById('co-city').value.trim(),
+        phone: document.getElementById('co-phone').value.trim(),
+        address: document.getElementById('co-address').value.trim(),
+        city: document.getElementById('co-city').value.trim(),
+        postalCode: document.getElementById('co-postal').value.trim(),
+        shippingMethod: getShippingMethod(),
+        promoCode: global.MarenStore.getPromoCode(),
         items: calc.items.map(function (row) {
-          return { name: row.product.name, size: row.entry.size, color: row.entry.color, qty: row.entry.qty, price: row.lineTotal };
-        }),
-        total: calc.total
+          return {
+            productId: row.product._id,
+            size: row.entry.size,
+            color: row.entry.color,
+            qty: row.entry.qty
+          };
+        })
       };
 
-      global.MarenStore.saveOrder(order);
-      global.MarenStore.clearCart();
-
-      if (layoutPanel) layoutPanel.style.display = 'none';
-      if (confirmPanel) {
-        confirmPanel.style.display = 'block';
-        var idOut = document.getElementById('conf-order-id');
-        var metaOut = document.getElementById('conf-order-meta');
-        var itemsOut = document.getElementById('conf-order-items');
-        if (idOut) idOut.textContent = order.id;
-        if (metaOut) metaOut.textContent = 'Confirmation recorded for ' + order.customer + ' (' + order.email + ') — Shipping to ' + order.address;
-        if (itemsOut) {
-          itemsOut.innerHTML = order.items.map(function (it) {
-            return '<li style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-hairline);"><span>' + it.qty + ' × ' + it.name + ' (' + it.size + ', ' + it.color + ')</span><strong class="tabular-nums">' + global.MarenStore.formatMoney(it.price) + '</strong></li>';
-          }).join('') + '<li style="display:flex;justify-content:space-between;padding:12px 0 0;font-size:16px;font-weight:700;"><span>Total Paid (Demo)</span><span class="tabular-nums">' + global.MarenStore.formatMoney(order.total) + '</span></li>';
-        }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Placing Order…';
       }
 
-      global.MarenStore.notify('Order ' + order.id + ' confirmed.');
+      try {
+        var createdOrder = await global.MarenApi.createOrder(payload);
+
+        global.MarenStore.saveOrder({
+          id: createdOrder.orderNumber,
+          date: new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(createdOrder.createdAt || Date.now())),
+          customer: createdOrder.customerName,
+          email: createdOrder.email,
+          address: createdOrder.address + ', ' + createdOrder.city,
+          items: createdOrder.items.map(function (it) {
+            return { name: it.name, size: it.size, color: it.color, qty: it.qty, price: it.lineTotal };
+          }),
+          total: createdOrder.totalAmount
+        });
+        global.MarenStore.clearCart();
+
+        if (layoutPanel) layoutPanel.style.display = 'none';
+        if (confirmPanel) {
+          confirmPanel.style.display = 'block';
+          var idOut = document.getElementById('conf-order-id');
+          var metaOut = document.getElementById('conf-order-meta');
+          var itemsOut = document.getElementById('conf-order-items');
+          if (idOut) idOut.textContent = createdOrder.orderNumber;
+          if (metaOut) {
+            metaOut.textContent = 'Confirmation recorded in MongoDB for ' + createdOrder.customerName +
+              ' (' + createdOrder.email + ') — Shipping to ' + createdOrder.address + ', ' + createdOrder.city;
+          }
+          if (itemsOut) {
+            itemsOut.innerHTML = createdOrder.items.map(function (it) {
+              return '<li style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-hairline);"><span>' +
+                it.qty + ' × ' + it.name + ' (' + it.size + ', ' + it.color + ')</span><strong class="tabular-nums">' +
+                global.MarenStore.formatMoney(it.lineTotal) + '</strong></li>';
+            }).join('') +
+            '<li style="display:flex;justify-content:space-between;padding:12px 0 0;font-size:16px;font-weight:700;"><span>Total Paid</span><span class="tabular-nums">' +
+            global.MarenStore.formatMoney(createdOrder.totalAmount) + '</span></li>';
+          }
+        }
+
+        global.MarenStore.notify('Order ' + createdOrder.orderNumber + ' confirmed.');
+      } catch (err) {
+        if (apiErrEl) {
+          apiErrEl.textContent = err.message;
+          apiErrEl.style.display = 'block';
+        }
+        global.MarenStore.notify(err.message, true);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Place Order';
+        }
+      }
     });
 
     drawSummary();

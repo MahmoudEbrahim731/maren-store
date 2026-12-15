@@ -13,6 +13,37 @@
     PROMO: 'maren_promo'
   };
 
+  var PROMOS = {
+    WEB: 0.20,
+    PROJECT: 0.25,
+    WEB50: 0.10,
+    FIT15: 0.15,
+    MAREN10: 0.10
+  };
+
+  var CATEGORIES = [
+    'Sweatshirts',
+    'Jackets',
+    'Sneakers',
+    'Sportswear',
+    'Jeans',
+    'Sweatpants',
+    'T-Shirts',
+    'Caps'
+  ];
+
+  function isValidObjectId(id) {
+    return /^[a-f\d]{24}$/i.test(String(id || ''));
+  }
+
+  function getPromos() {
+    return Object.assign({}, PROMOS);
+  }
+
+  function getCategories() {
+    return CATEGORIES.slice();
+  }
+
   function readJson(key, fallback) {
     try {
       var raw = global.localStorage.getItem(key);
@@ -44,7 +75,14 @@
 
   function getCart() {
     var list = readJson(KEYS.CART, []);
-    return Array.isArray(list) ? list : [];
+    if (!Array.isArray(list)) return [];
+    var clean = list.filter(function (item) {
+      return item && isValidObjectId(item.id);
+    });
+    if (clean.length !== list.length) {
+      writeJson(KEYS.CART, clean);
+    }
+    return clean;
   }
 
   function saveCart(items) {
@@ -123,7 +161,12 @@
 
   function getWishlist() {
     var list = readJson(KEYS.WISHLIST, []);
-    return Array.isArray(list) ? list : [];
+    if (!Array.isArray(list)) return [];
+    var clean = list.filter(isValidObjectId);
+    if (clean.length !== list.length) {
+      writeJson(KEYS.WISHLIST, clean);
+    }
+    return clean;
   }
 
   function toggleWishlist(productId) {
@@ -217,6 +260,9 @@
 
   global.MarenStore = {
     formatMoney: formatMoney,
+    isValidObjectId: isValidObjectId,
+    getPromos: getPromos,
+    getCategories: getCategories,
     getCart: getCart,
     getCartCount: getCartCount,
     syncCartBadges: syncCartBadges,

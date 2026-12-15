@@ -83,8 +83,103 @@
     if (quote) quote.textContent = review.quote;
   }
 
+  var UI_REVIEWS = [
+    {
+      name: 'Stephen',
+      role: 'Verified Buyer',
+      count: '27 reviews',
+      date: '6 months ago',
+      avatar: 'assets/images/avatar-1.jpg',
+      quote: 'The 450gsm plain hoodie weight is unreal, the stitching held cleanly after ten washes, and the boxy cut sits just right.'
+    },
+    {
+      name: 'Robert',
+      role: 'Style Member',
+      count: '27 reviews',
+      date: '6 months ago',
+      avatar: 'assets/images/avatar-2.jpg',
+      quote: 'Ordered the sportswear training kit and structured jacket—breathable on morning runs and sharp enough for evening dinners.'
+    },
+    {
+      name: 'Tariq',
+      role: 'Verified Buyer',
+      count: '19 reviews',
+      date: '3 months ago',
+      avatar: 'assets/images/avatar-3.jpg',
+      quote: 'Love being able to pick between clean plain staples and bold graphic prints in the same fit across jeans, tees, caps, and sweatpants.'
+    },
+    {
+      name: 'Daniel',
+      role: 'Atelier Client',
+      count: '34 reviews',
+      date: '1 month ago',
+      avatar: 'assets/images/avatar-4.jpg',
+      quote: 'Complimentary trouser hemming turned my washed straight jeans and fleece joggers into my daily uniform within forty-eight hours.'
+    }
+  ];
+
+  var UI_BOUTIQUES = [
+    {
+      city: 'Alexandria',
+      mainImage: 'assets/images/boutique-main.jpg',
+      leftImage: 'assets/images/boutique-side-2.jpg',
+      rightImage: 'assets/images/boutique-side-1.jpg',
+      indicatorOffset: 304
+    },
+    {
+      city: 'Smouha',
+      mainImage: 'assets/images/boutique-side-1.jpg',
+      leftImage: 'assets/images/boutique-main.jpg',
+      rightImage: 'assets/images/boutique-side-2.jpg',
+      indicatorOffset: 560
+    },
+    {
+      city: 'San Stefano',
+      mainImage: 'assets/images/boutique-side-2.jpg',
+      leftImage: 'assets/images/boutique-side-1.jpg',
+      rightImage: 'assets/images/boutique-main.jpg',
+      indicatorOffset: 816
+    }
+  ];
+
+  async function initCollectionsShowcase() {
+    var container = document.getElementById('collections');
+    if (!container || !global.MarenApi) return;
+
+    var cards = Array.prototype.slice.call(container.querySelectorAll('.collection-card'));
+    if (!cards.length) return;
+
+    try {
+      var products = await global.MarenApi.getProducts({ featured: true });
+      if (!products.length) {
+        products = await global.MarenApi.getProducts({});
+      }
+      if (!products.length) return;
+
+      cards.forEach(function (card) {
+        var labelEl = card.querySelector('.collection-card__label');
+        var imgEl = card.querySelector('.collection-card__img');
+        var category = labelEl ? labelEl.textContent.trim() : '';
+        if (!category || !imgEl) return;
+
+        var match = products.find(function (p) { return p.category === category; });
+        if (match) {
+          var liveImg = (Array.isArray(match.images) && match.images[0]) || (match.colors && match.colors[0] && match.colors[0].image);
+          if (liveImg) {
+            imgEl.src = liveImg;
+            imgEl.alt = match.name + ' (' + match.category + ')';
+          }
+          card.href = 'shop.html?category=' + encodeURIComponent(match.category);
+          card.setAttribute('data-api-hydrated', 'true');
+        }
+      });
+    } catch (err) {
+      /* Preserve static Figma fallback images if API is offline */
+    }
+  }
+
   function initTestimonialCarousel() {
-    var data = global.MAREN_DATA && global.MAREN_DATA.reviews;
+    var data = UI_REVIEWS;
     var cards = document.querySelectorAll('.testimonial-card');
     var prevBtn = document.getElementById('testimonials-prev');
     var nextBtn = document.getElementById('testimonials-next');
@@ -127,7 +222,7 @@
   }
 
   function initBoutiqueShowcase() {
-    var boutiques = global.MAREN_DATA && global.MAREN_DATA.boutiques;
+    var boutiques = UI_BOUTIQUES;
     var trigger = document.getElementById('boutique-cycle-btn');
     var titleEl = document.getElementById('boutique-city-title');
     var mainImg = document.getElementById('boutique-img-main');
@@ -154,6 +249,7 @@
 
   global.MarenInteractions = {
     initHeroScroll: initHeroScroll,
+    initCollectionsShowcase: initCollectionsShowcase,
     initFaqAccordion: initFaqAccordion,
     initTestimonialCarousel: initTestimonialCarousel,
     initBoutiqueShowcase: initBoutiqueShowcase

@@ -116,10 +116,10 @@ Sourced and synced with [TEAM-CONTRIBUTIONS.md](TEAM-CONTRIBUTIONS.md):
 
 | Team Member | Student ID | Main Contributions (Phase 1 & Phase 2) |
 | :--- | :--- | :--- |
-| **Mahmoud Ibrahim Hassan Yousef** | `2402248037` | Project architecture, Figma-matched Landing Page (`index.html`, Light & Dark themes), Express server (`server.js`), and full-stack integration |
-| **Mohamed Ahmed Mohamed Hafez** | `2402245755` | MongoDB & Mongoose models (`Product.js`, `Order.js`), 64-product dataset (`backend/data.js`), and idempotent database seeding (`seed.js`) |
+| **Mahmoud Ibrahim Hassan Yousef** | `2402248037` | Product Details page (`product.html`, `product.js`), single-item `fetch()` via `GET /api/products/:id`, gallery/colorway switcher, and Light/Dark theme system (`theme.js`) |
+| **Mohamed Ahmed Mohamed Hafez** | `2402245755` | MongoDB & Mongoose models (`Product.js`, `Order.js` with `required` validations), 64-product dataset (`backend/data.js`), and idempotent database seeding (`seed.js`) |
 | **Youssef Ayman Mohamed** | `2403247045` | Shop Catalog page (`shop.html`, `shop.js`), multi-filter & search UI, and dynamic `GET /api/products` filtering |
-| **Omar Mohamed Abdelkader** | `2403243953` | Product Details page (`product.html`, `product.js`), multi-angle gallery & colorway switcher, size guide modal, and `GET /api/products/:id` |
+| **Omar Mohamed Abdelkader** | `2403243953` | Figma-matched Landing Page (`index.html`, `interactions.js`), Express REST API server (`backend/server.js`), and static/API routing |
 | **Abanoub Safwat** | `2403049306` | Product Management CRUD dashboard (`manage.html`, `manage.js`), inventory search, Orders viewer tab, and `POST`/`PUT`/`DELETE /api/products` |
 | **Fares Shreen** | `2403242102` | Cart & Checkout pages (`cart.html`, `checkout.html`, `cart.js`), promo code calculation, and persistent order API (`POST /api/orders`, `GET /api/orders`) |
 | **Ziad Mohamed Mahmoud Fawzy Amin Hassan** | `2403249850` | About, Login, and Register pages (`about.html`, `login.html`, `register.html`, `auth.js`), shared `fetch()` client (`api.js`), QA testing, and documentation |
